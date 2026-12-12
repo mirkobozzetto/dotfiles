@@ -8,6 +8,13 @@ herdr.dev lists it by itself through this repo's `herdr-layout` topic, within an
 You need macOS and the Herdr desktop app, opened at least once.
 `gh` (GitHub panels) and `jq` (omp cost) are optional.
 
+The chat view (`cmd+e`) comes from [herdr-chat](https://github.com/ChmaraX/herdr-chat),
+which has its own installer and host program. Install it first:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ChmaraX/herdr-chat/main/install.sh | sh -s -- --app
+```
+
 **With your agent**, the herdr.dev way. In a Claude Code (or other agent)
 session inside Herdr, paste:
 
@@ -26,8 +33,14 @@ git clone https://github.com/mirkobozzetto/herdr-app-config ~/herdr-app-config
 ```
 
 The script copies everything into `~/.config/herdr-app` and switches to the
-`mirko` layout. Whatever it replaces is saved first in
+`mirko-sheet` layout. Whatever it replaces is saved first in
 `~/.config/herdr-app/backup-<date>/`. Your own layout stays in the layout list.
+
+Two layouts come with it:
+
+- `mirko-sheet`, the one I use: the active tab joins the terminal below it
+  like a sheet, panes are rounded cards, spaces can be grouped in folders.
+- `mirko`, the flat version (`ctrl+shift+l` switches to it).
 
 ## Update
 
@@ -60,7 +73,10 @@ you.
 | All shortcuts | `cmd+/`, type "model" | the model keys of Claude Code, pi, omp and Prime Agent |
 | Agent that needs you | `ctrl+space enter` | the blocked or finished agent; `enter` again: the next one |
 | Peek | `ctrl+space a` | that agent over your tab; `esc` closes it |
-| Tab bar | open many tabs, hover one | every tab fits, the active one keeps its size, the name shows on hover |
+| Tab bar | open 15 or 20 tabs, hover one | the active tab keeps its size, the others share the whole bar with as many letters as fit, their status dot or spinner on the icon; the full name shows on hover |
+| Reorder | drag a tab, or a panel button | it slides into place |
+| Chat | `cmd+e` on a Claude terminal | the same conversation as a chat; `cmd+e` again goes back. If Claude is working, it switches once Claude is done |
+| Asks, Inbox, Linear, Tasks | the buttons right of `+`, or `cmd+shift+a`, `cmd+alt+i`, `cmd+alt+l`, `cmd+alt+t` | the agents' questions, your inbox, your Linear issues, your tasks |
 | Middle click | on a tab or an agent row | Herdr asks, then closes that tab |
 | Panels | `ctrl+space` then `f`, `d`, `G`, `b`, `I`, `u`, `v` | Files, review, graph, GitHub, issues, omp usage, Blueprint |
 | Bottom bar | look at it | agents by state, CPU, RAM, GPU; Claude gauges on a Claude terminal only |
@@ -97,6 +113,11 @@ Press `ctrl+space`, then one key.
 | `cmd+shift+k` | walk through the diff |
 | `cmd+shift+f`, `cmd+alt+f` | the agent's last answer, as a window or a dock |
 | `ctrl+shift+space` | float space |
+| `cmd+e` | Claude terminal to chat and back (`chat-toggle`) |
+| `cmd+i` | new chat |
+| `cmd+alt+i`, `cmd+alt+l`, `cmd+alt+t` | Inbox, Linear, Tasks panels |
+| `cmd+shift+a` | Asks panel (`mirko-sheet`) |
+| `alt+up`, `alt+down` | previous or next space folder (`mirko-sheet`) |
 | `ctrl+shift+l` | back to the `mirko` layout |
 
 On a keyboard where Option types characters (Belgian, French…), `option+p`,
@@ -109,7 +130,11 @@ their model and thinking keys.
 |---|---|---|---|
 | `tmux-prefix` | the Ctrl+Space menu | this repo | |
 | `keys-help` | the all-shortcuts window | clone of Herdr's `help` | Apache-2.0 |
-| `my-tabs` | tab bar that shrinks, names on hover, panel buttons | clone of Herdr's `tabs` | Apache-2.0 |
+| `my-tabs` | tab bar that shares its width, names on hover, draggable tabs and panel buttons | clone of Herdr's `tabs` | Apache-2.0 |
+| `chat-toggle` | `cmd+e` between a Claude terminal and its [herdr-chat](https://github.com/ChmaraX/herdr-chat) chat | this repo | |
+| `asks`, `tabs-asks` | the agents' open questions, as a panel | [sachin-philip/herdr-agent-ask](https://github.com/sachin-philip/herdr-agent-ask) | MIT |
+| `cc-*` (11 mods) | Inbox, Linear, Tasks, Board, Standup and the `command-center` layout | [digitaltracer/herdr-plugins](https://github.com/digitaltracer/herdr-plugins), `cc-status` edited to read Linear with an API key | MIT |
+| `space-folders` | spaces grouped in folders | [jankeesvw/herdr-space-folders](https://github.com/jankeesvw/herdr-space-folders) | MIT |
 | `custom-status` | agents by state in the bottom bar | clone of Herdr's `workspace-status` | Apache-2.0 |
 | `custom-omp-cost` | omp's cost today, on an omp terminal | this repo | |
 | `agents-jump`, `spaces-jump` | agents and spaces lists with numbered jumps | [jorgeorejas/herdr-jump](https://github.com/jorgeorejas/herdr-jump) | Apache-2.0 |
@@ -137,13 +162,17 @@ their model and thinking keys.
 
 Middle click to close is ported from
 [ayayaQ/herdr-quick-close](https://github.com/ayayaQ/herdr-quick-close)
-(Apache-2.0). Each author was told about this repo.
+(Apache-2.0). The authors of the mods borrowed before December 2026 were told
+about this repo.
 
 ## Personal parts
 
 These work here because of my own setup; on yours they stay quiet.
 
-- `claude-usage` reads files written by my Claude Code status line.
+- `claude-usage` reads files written by my Claude Code status line. It shows
+  the Claude account of the folder (hop's `.hop` file), on a chat too.
+- The Linear panel (`cc-status`) reads `LINEAR_API_KEY` from the environment,
+  else the macOS Keychain item `hop:<hop_account>:LINEAR_API_KEY`.
 - `issues` and `linear` read `~/.config/herdr-app/custom.json`, which is not in
   this repo: `{ "gh_users": { "<hop account>": "<GitHub login>" },
   "hop_account": "<account>" }`.

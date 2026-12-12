@@ -32,6 +32,9 @@ pull() {
   done
   for dir in "$APP"/mods/*/; do
     name="$(basename "$dir")"
+    # herdr-chat's installer owns its mods (it also writes machine paths into
+    # chat/config.json); toast-edited* are copies Herdr moved aside (toast/).
+    [[ -e "$dir/.herdr-chat" || $name == toast-edited* ]] && continue
     grep -qx "$name" <<<"$list" || copy_tree "$dir" "$REPO/mods/$name"
   done
   for file in "$APP"/layouts/*.json; do

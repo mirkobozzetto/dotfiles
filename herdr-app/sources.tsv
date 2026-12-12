@@ -23,3 +23,18 @@ linear-agent	dantech99/herdr-linear	mods/linear-agent	8dba59eaf0f563f9d635a4c24e
 reopen-tab	mustafaTokmak/herdr-reopen-tab	mods/reopen-tab	9322da9b516b65e5f0f9b03e9e2d123448b05ff9	MIT
 space-picker	iqthink/herdr-space-picker	mods/space-picker	c4f5b429b5b29d3d6cc6c5ff7f02a6d53ed4027e	MIT
 claude-usage (rewritten)	dev-gvs/herdr-claude-usage	mods/claude-usage	d77eddc723e9c1b07da16390d68ea818904e195f	none
+asks	sachin-philip/herdr-agent-ask	mods/asks	d6e2c3a4e81012af256dde5e2b8e833c2c8fa1f4	MIT
+tabs-asks	sachin-philip/herdr-agent-ask	mods/tabs-asks	d6e2c3a4e81012af256dde5e2b8e833c2c8fa1f4	MIT
+space-folders	jankeesvw/herdr-space-folders	mods/space-folders	80869151cd061a28f06307063669fe9396dbc695	MIT
+command-center (layout)	digitaltracer/herdr-plugins	layouts	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-board	digitaltracer/herdr-plugins	mods/cc-board	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-handoff	digitaltracer/herdr-plugins	mods/cc-handoff	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-inbox	digitaltracer/herdr-plugins	mods/cc-inbox	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-linear	digitaltracer/herdr-plugins	mods/cc-linear	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-settings	digitaltracer/herdr-plugins	mods/cc-settings	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-standup	digitaltracer/herdr-plugins	mods/cc-standup	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-start	digitaltracer/herdr-plugins	mods/cc-start	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-tabs	digitaltracer/herdr-plugins	mods/cc-tabs	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-tasks	digitaltracer/herdr-plugins	mods/cc-tasks	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-usage	digitaltracer/herdr-plugins	mods/cc-usage	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT
+cc-status (edited)	digitaltracer/herdr-plugins	mods/cc-status	9beb28ef35977eed36fd346ae5007486e719bbc8	MIT

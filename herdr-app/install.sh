@@ -30,7 +30,7 @@ done
 bash "$HERE/sync.sh" restore >/dev/null
 
 if command -v herdr-app >/dev/null 2>&1; then
-  herdr-app do layout.switch '{"name":"mirko"}' >/dev/null 2>&1 || true
+  herdr-app do layout.switch '{"name":"mirko-sheet"}' >/dev/null 2>&1 || true
 fi
 
 echo "Installed into $APP."

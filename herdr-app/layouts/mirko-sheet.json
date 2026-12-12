@@ -1,0 +1,585 @@
+{
+  "id": "root",
+  "cloned_from": {
+    "name": "main",
+    "version": "0.1.10"
+  },
+  "type": "row",
+  "options": {
+    "panes": {
+      "kind": "choice",
+      "label": "Panes",
+      "description": "Comment deux panes côte à côte se présentent.",
+      "default": "cards4",
+      "choices": [
+        {
+          "value": "surface",
+          "label": "Surface unique"
+        },
+        {
+          "value": "flat",
+          "label": "Surface sans contour"
+        },
+        {
+          "value": "cards4",
+          "label": "Cartes, écart 4"
+        },
+        {
+          "value": "cards8",
+          "label": "Cartes, écart 8"
+        }
+      ],
+      "set": {
+        "flat": {
+          "main": {
+            "content": {
+              "pane": {
+                "focus": {
+                  "width": 1,
+                  "color": "background"
+                }
+              }
+            }
+          }
+        },
+        "cards4": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 4,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 4,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                },
+                "corners": {
+                  "radii": [
+                    11,
+                    11,
+                    11,
+                    11
+                  ],
+                  "outside": "chrome"
+                }
+              }
+            }
+          },
+          "panel": {
+            "background": "background",
+            "padding": 0,
+            "corners": {
+              "radii": [
+                11,
+                11,
+                11,
+                11
+              ],
+              "outside": "chrome"
+            }
+          }
+        },
+        "cards8": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 8,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 8,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                },
+                "corners": {
+                  "radii": [
+                    11,
+                    11,
+                    11,
+                    11
+                  ],
+                  "outside": "chrome"
+                }
+              }
+            }
+          },
+          "panel": {
+            "background": "background",
+            "padding": 0,
+            "corners": {
+              "radii": [
+                11,
+                11,
+                11,
+                11
+              ],
+              "outside": "chrome"
+            }
+          }
+        }
+      }
+    },
+    "usage": {
+      "kind": "switch",
+      "label": "Usage Claude",
+      "description": "Le quota Claude dans la barre du bas, quand un Claude a le clavier.",
+      "default": true,
+      "set": {
+        "off": {
+          "usage": {
+            "hidden": true
+          }
+        }
+      }
+    },
+    "ci": {
+      "kind": "switch",
+      "label": "CI GitHub",
+      "description": "L'état de la CI dans la barre du bas.",
+      "default": true,
+      "set": {
+        "off": {
+          "ci": {
+            "hidden": true
+          }
+        }
+      }
+    },
+    "system": {
+      "kind": "switch",
+      "label": "Système",
+      "description": "Processeur, mémoire et GPU dans la barre du bas.",
+      "default": true,
+      "set": {
+        "off": {
+          "system": {
+            "hidden": true
+          }
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "content": {
+            "mod": "workspace-chrome"
+          },
+          "size": {
+            "px": 46
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "space-folders",
+                "props": {
+                  "part": "spaces"
+                }
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "agents-jump"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
+              "id": "spaces-keys",
+              "type": "block",
+              "size": {
+                "px": 0
+              },
+              "content": {
+                "mod": "spaces-jump"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "workspace-chrome",
+            "props": {
+              "footer": true
+            }
+          },
+          "size": {
+            "px": 69
+          }
+        }
+      ],
+      "size": {
+        "px": 268
+      },
+      "min": 44,
+      "max": 480,
+      "background": "chrome",
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "content": {
+            "mod": "my-tabs",
+            "props": {
+              "sheet": true
+            }
+          },
+          "size": {
+            "px": 42
+          },
+          "window_drag": true
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "sheet",
+              "type": "row",
+              "background": "background",
+              "corners": {
+                "radii": [
+                  11,
+                  11,
+                  11,
+                  11
+                ],
+                "outside": "chrome"
+              },
+              "divider": {
+                "width": 1,
+                "color": "border"
+              },
+              "children": [
+                {
+                  "id": "main",
+                  "type": "block",
+                  "background": "border",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "gap": 1,
+                      "background": "background",
+                      "border": {
+                        "width": 1,
+                        "color": "background"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "accent"
+                      },
+                      "focus_lone": false,
+                      "veil": 0.15,
+                      "lone": true,
+                      "header": {
+                        "content": {
+                          "mod": "sheet-pane"
+                        },
+                        "program_background": true,
+                        "height": 32
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "panel",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "panel-body",
+                      "type": "stack",
+                      "children": [
+                        {
+                          "id": "files",
+                          "type": "block",
+                          "content": {
+                            "mod": "file-icons"
+                          }
+                        },
+                        {
+                          "id": "changes",
+                          "type": "block",
+                          "content": {
+                            "mod": "reviewer"
+                          }
+                        },
+                        {
+                          "id": "github",
+                          "type": "block",
+                          "content": {
+                            "mod": "github"
+                          }
+                        },
+                        {
+                          "id": "graph",
+                          "type": "block",
+                          "content": {
+                            "mod": "git-graph"
+                          }
+                        },
+                        {
+                          "id": "usage-omp",
+                          "type": "block",
+                          "content": {
+                            "mod": "token-usage"
+                          }
+                        },
+                        {
+                          "id": "blueprint",
+                          "type": "block",
+                          "content": {
+                            "mod": "blueprint",
+                            "props": {
+                              "panel": true
+                            }
+                          }
+                        },
+                        {
+                          "id": "issues",
+                          "type": "block",
+                          "content": {
+                            "mod": "issues"
+                          }
+                        },
+                        {
+                          "id": "asks",
+                          "type": "block",
+                          "content": {
+                            "mod": "asks"
+                          }
+                        },
+                        {
+                          "id": "inbox",
+                          "type": "block",
+                          "content": {
+                            "mod": "cc-inbox"
+                          }
+                        },
+                        {
+                          "id": "linear",
+                          "type": "block",
+                          "content": {
+                            "mod": "cc-linear"
+                          }
+                        },
+                        {
+                          "id": "tasks",
+                          "type": "block",
+                          "content": {
+                            "mod": "cc-tasks"
+                          }
+                        }
+                      ],
+                      "active": "files"
+                    }
+                  ],
+                  "size": {
+                    "px": 368
+                  },
+                  "min": 280,
+                  "max": 900,
+                  "hidden": true,
+                  "padding": [
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sheet-right-margin",
+              "type": "row",
+              "size": {
+                "px": 8
+              },
+              "children": []
+            }
+          ],
+          "resizable": false
+        },
+        {
+          "id": "work-bottom",
+          "type": "row",
+          "size": {
+            "px": 8
+          },
+          "children": []
+        },
+        {
+          "id": "status-row",
+          "type": "row",
+          "children": [
+            {
+              "id": "status",
+              "type": "block",
+              "content": {
+                "mod": "custom-status"
+              }
+            },
+            {
+              "id": "system",
+              "type": "block",
+              "content": {
+                "mod": "system"
+              },
+              "size": {
+                "px": 292
+              }
+            },
+            {
+              "id": "omp-cost",
+              "type": "block",
+              "content": {
+                "mod": "custom-omp-cost"
+              },
+              "size": {
+                "px": 92
+              }
+            },
+            {
+              "id": "usage",
+              "type": "block",
+              "content": {
+                "mod": "claude-usage",
+                "props": {
+                  "border": "top"
+                }
+              },
+              "size": {
+                "px": 380
+              }
+            },
+            {
+              "id": "ci",
+              "type": "block",
+              "content": {
+                "mod": "github",
+                "props": {
+                  "view": "ci"
+                }
+              },
+              "size": {
+                "px": 220
+              }
+            },
+            {
+              "id": "ntfy",
+              "type": "block",
+              "content": {
+                "mod": "ntfy"
+              },
+              "size": {
+                "px": 0
+              }
+            },
+            {
+              "id": "copy-on-select",
+              "type": "block",
+              "content": {
+                "mod": "copy-on-select"
+              },
+              "size": {
+                "px": 0
+              }
+            },
+            {
+              "id": "asks-engine",
+              "type": "block",
+              "size": {
+                "px": 0
+              },
+              "content": {
+                "mod": "tabs-asks"
+              }
+            },
+            {
+              "id": "cc-fetch",
+              "type": "block",
+              "size": {
+                "px": 0
+              },
+              "content": {
+                "mod": "cc-status"
+              }
+            },
+            {
+              "id": "chat-toggle",
+              "type": "block",
+              "size": {
+                "px": 0
+              },
+              "content": {
+                "mod": "chat-toggle"
+              }
+            }
+          ],
+          "size": {
+            "px": 28
+          },
+          "resizable": false
+        }
+      ],
+      "resizable": false
+    }
+  ],
+  "background": "chrome",
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "terminal_menu": "path-menu",
+  "floating": [
+    {
+      "id": "new-chat-commands",
+      "edge": "bottom",
+      "align": "start",
+      "content": {
+        "mod": "new-chat",
+        "props": {
+          "role": "commands"
+        }
+      }
+    }
+  ]
+}

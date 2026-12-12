@@ -5,6 +5,29 @@
     "version": "0.1.10"
   },
   "type": "row",
+  "options": {
+    "usage": {
+      "kind": "switch",
+      "label": "Usage Claude",
+      "description": "Le quota Claude dans la barre du bas, quand un Claude a le clavier.",
+      "default": true,
+      "set": { "off": { "usage": { "hidden": true } } }
+    },
+    "ci": {
+      "kind": "switch",
+      "label": "CI GitHub",
+      "description": "L'état de la CI dans la barre du bas.",
+      "default": true,
+      "set": { "off": { "ci": { "hidden": true } } }
+    },
+    "system": {
+      "kind": "switch",
+      "label": "Système",
+      "description": "Processeur, mémoire et GPU dans la barre du bas.",
+      "default": true,
+      "set": { "off": { "system": { "hidden": true } } }
+    }
+  },
   "children": [
     {
       "id": "sidebar",
@@ -93,6 +116,7 @@
             {
               "id": "main",
               "type": "block",
+              "background": "canvas",
               "content": {
                 "tab": "active",
                 "pane": {
@@ -112,7 +136,11 @@
                     "width": 1,
                     "color": "accent"
                   },
-                  "radius": 10,
+                  "corners": {
+                    "radii": [10, 10, 10, 10],
+                    "outside": "canvas"
+                  },
+                  "veil": 0.15,
                   "gap": 8,
                   "lone": true,
                   "background": "background"

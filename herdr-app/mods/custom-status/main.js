@@ -1,6 +1,6 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, agents, panes, focused, theme, run } from "herdr";
+import { spaces, agents, panes, focused, theme, run, layoutOptions, setBadge, exec } from "herdr";
 
 // Bottom-bar blocks that only matter beside their own agent: shown while the
 // focused terminal runs it, hidden otherwise. A focused panel keeps the last state.
@@ -30,13 +30,17 @@ export default class WorkspaceStatus extends View {
   }
 
   syncBlocks() {
-    const terminal = focused()?.terminal;
-    if (!terminal) return;
+    const f = focused(), terminal = f?.terminal;
+    // A herdr-chat pane runs Claude Code without a terminal of its own: its blocks stay.
+    const chat = panes().find((p) => p.pane === f?.pane)?.mod === "chat";
+    if (!terminal && !chat) return;
     // The agent Herdr detected there, else the program it runs (omp shows as a program).
     const pane = panes().find((p) => p.terminal === terminal);
-    const app = agents().find((a) => a.address === terminal)?.app ?? pane?.program?.agent ?? pane?.program?.name ?? "";
+    const app = chat ? "claude" : agents().find((a) => a.address === terminal)?.app ?? pane?.program?.agent ?? pane?.program?.name ?? "";
     this.shown ??= {};
     for (const [id, wants] of AGENT_BLOCKS) {
+      // A block switched off in Settings › Look is the option's: Herdr refuses to show it.
+      if (layoutOptions()[id] === false) continue;
       const on = wants(app);
       if (this.shown[id] === on) continue;
       this.shown[id] = on;
@@ -49,11 +53,23 @@ export default class WorkspaceStatus extends View {
     const t = theme();
     const space = spaces().find(s => s.active);
     const list = agents();
+    // A focused chat pane has no folder: the space keeps the branch it showed last.
+    this.branches ??= {};
+    if (space?.branch) this.branches[space.id] = space.branch;
+    // Not known yet (Herdr just started on a chat): ask git once, the next draw shows it.
+    if (space && !space.branch && !(space.id in this.branches) && space.folder) {
+      this.branches[space.id] = null;
+      exec("git", ["-C", space.folder, "branch", "--show-current"]).then((r) => { if (r.code === 0) this.branches[space.id] = r.stdout.trim() || null; }).catch(() => {});
+    }
+    const branch = space?.branch ?? this.branches[space?.id];
+    // Dock icon badge: agents waiting on you (blocked, or done and not yet seen).
+    const blocked = list.filter(a => a.status === "blocked" || a.status === "done").length;
+    if (blocked !== this.badge) setBadge((this.badge = blocked) ? String(blocked) : null);
     const label = (icon, text) => h_flex().gap(6).items_center().child(svg(`mods/workspace-chrome/${icon}.svg`).size(13)).child(text);
     return h_flex().size_full().px(14).gap(16).items_center().bg(t.chrome).border_t(1).border_color(t.border).text_size(11.8).text_color(t.muted)
       // The machine only when it isn't this one: "This computer" took the agents' room.
       .when(Boolean(space?.machine), el => el.child(label("server", space.machine)))
-      .when(Boolean(space?.branch), el => el.child(label("branch", space.branch)))
+      .when(Boolean(branch), el => el.child(label("branch", branch)))
       .child(this.counts(t, list))
       // No palette hint: the bar is full, and cmd+/ lists the key.
       .child(div().flex_1());

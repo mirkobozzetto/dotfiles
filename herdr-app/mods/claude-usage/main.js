@@ -1,6 +1,6 @@
 import { View, div, image } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { home, readTextFile, watchFolder, focused, panes, props, openOverlay, settings, theme } from "herdr";
+import { home, appHome, readTextFile, watchFolder, focused, panes, agents, props, openOverlay, settings, theme } from "herdr";
 import * as fs from "fs/promises";
 
 const SPAN = { session: 5 * 3600e3, weekly_all: 7 * 86400e3 };
@@ -17,6 +17,9 @@ const STATUS = () => `${home()}/.local/state/herdr-core/default/claude-status`;
 // hop gives each account its own config dir, with its login in .claude.json.
 const LOGIN = (account) => `${home()}/.claude-${account}/.claude.json`;
 const PERSONAL = "mirko";
+// A herdr-chat pane has no terminal and no folder: Herdr names its agent, and the chat's
+// file (one per chat) gives that agent's terminal and the chat's folder.
+const CHATS = () => `${appHome()}/data/herdr-chat/chats`;
 
 async function readJson(path) {
   try { return JSON.parse(await readTextFile(path)); } catch { return null; }
@@ -105,6 +108,8 @@ export default class ClaudeUsage extends View {
     this.terminals = {};
     this.emails = {};
     this.hop = new Map();
+    this.chats = new Map(); // a chat's terminal → its folder
+    this.chatsRead = 0;
     const load = async () => {
       this.accounts = await folder(`${STATUS()}/accounts`);
       this.terminals = await folder(`${STATUS()}/terminals`);
@@ -132,13 +137,29 @@ export default class ClaudeUsage extends View {
     const f = focused();
     const said = f?.terminal && this.terminals[f.terminal]?.account;
     if (said) return said;
-    const dir = f?.cwd ?? panes().find(p => p.pane === f?.pane)?.cwd;
+    const dir = f?.cwd ?? panes().find(p => p.pane === f?.pane)?.cwd ?? this.chatDir(f?.tab, cx);
     if (!dir) return PERSONAL;
     if (!this.hop.has(dir)) {
       this.hop.set(dir, null);
       cx.spawn(async (cx) => { this.hop.set(dir, await hopAccount(dir)); cx.notify(); });
     }
     return this.hop.get(dir) ?? PERSONAL;
+  }
+
+  // The folder of the chat in `tab`. focused().agent can name another agent (the one an
+  // agent block shows), so the chat is found by its own terminal: an agent in the same tab,
+  // named by the chat's file. A miss (a chat that hasn't written its file yet) reads the
+  // files again, at most every 2 s.
+  chatDir(tab, cx) {
+    const ids = agents().filter(a => a.tab === tab).map(a => a.address);
+    const dir = ids.map(id => this.chats.get(id)).find(Boolean);
+    if (dir || !ids.length || Date.now() - this.chatsRead < 2000) return dir ?? null;
+    this.chatsRead = Date.now();
+    cx.spawn(async (cx) => {
+      for (const c of Object.values(await folder(CHATS()))) if (c?.terminal && c.cwd) this.chats.set(c.terminal, c.cwd);
+      cx.notify();
+    });
+    return null;
   }
 
   render(cx) {

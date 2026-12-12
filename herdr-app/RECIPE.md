@@ -13,11 +13,18 @@ are looking at.
 - **Left sidebar, 268 px:** the brand row (shipped `workspace-chrome`), the
   spaces list with numbered jumps (`spaces-jump`), the agents list with
   numbered jumps (`agents-jump`), and the sidebar footer.
-- **Top, 42 px:** the tab bar (`my-tabs`). Tabs shrink to share the bar, down
-  to 72 px; the active tab keeps its full size. Each tab shows its program
-  icon, its name (full name on hover), a spinner while it works, and a
-  colored dot when its agent is blocked or done. On the right: `+`, and the
-  Files, Changes, Graph and GitHub buttons.
+- **Top, 42 px:** the tab bar (`my-tabs`). The active tab keeps its full
+  size; the others share the rest of the bar evenly and show as many letters
+  of their name as fit (full name on hover), down to their icon alone when
+  not even three letters fit. Each tab shows its program icon, a spinner
+  while it works and a colored dot when its agent is blocked or done (on the
+  icon's corner when room is short). Tabs and panel buttons can be dragged.
+  On the right: `+`, and the Files, Changes, Graph, GitHub, Asks, Inbox,
+  Linear, Tasks and Chat buttons.
+- **Two layouts:** `mirko-sheet` (installed as the default: the active tab
+  joins its sheet, panes as rounded cards, space folders) and `mirko` (flat).
+  The Chat button and `cmd+e` need [herdr-chat](https://github.com/ChmaraX/herdr-chat)
+  installed with its own installer; its mods are not in this repo.
 - **Center:** the terminals. Pane headers show on hover only.
 - **Right panel, 368 px, a stack:** Files with Material icons (`file-icons`),
   Changes as a pull-request review (`reviewer`), GitHub, a commit graph
@@ -93,9 +100,9 @@ are looking at.
 ## Done when
 
 - `herdr-app check mods/<name>` passes for every mod in `mods/`.
-- `herdr-app status` shows no errors after `layout.switch:mirko`.
+- `herdr-app status` shows no errors after `layout.switch:mirko-sheet`.
 - Ctrl+Space shows the two-column menu without scrolling.
 - Cmd+/ opens "All shortcuts" and typing "model" lists the agents' model keys.
-- With 15 tabs open, all fit and the active one keeps its size.
+- With 15 tabs open, all fit, the active one keeps its size and the others show letters of their names.
 - On a Claude terminal the bottom bar shows the account and both gauges; on a
   plain shell it does not.
