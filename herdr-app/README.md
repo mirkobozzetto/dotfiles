@@ -52,12 +52,24 @@ cd ~/herdr-app-config && git pull && ./install.sh
 
 A keyboard-first setup for the [Herdr](https://herdr.dev) desktop app, made for
 a day spent with many coding agents: one key shows every key, tabs never hide
-the one you are on, and the bottom bar only talks about the agent in front of
-you.
+the one you are on, `cmd+e` turns a Claude terminal into a chat and back, and
+the bottom bar only talks about the agent in front of you.
 
-![The window: many tabs that shrink, the active one in full, Files with icons](screenshots/window-files.png)
+![The mirko-sheet layout: spaces and agents on the left, tabs sharing the bar, Files with icons on the right](screenshots/window-files.png)
 
 ## What you get
+
+**A tab bar that uses its whole width.** The active tab keeps its full name.
+The others share the rest evenly and show as many letters as fit, with their
+state on the icon: a spinner while the agent works, a dot when it is blocked
+or done.
+
+![Eight tabs: each shows the start of its name](screenshots/tab-bar-names.png)
+
+With 17 tabs there is room for icons only, still with every state, and still
+no tab hidden:
+
+![Seventeen tabs: icons with their state dots and spinners](screenshots/tab-bar-crowded.png)
 
 | Ctrl+Space: every key at once | Cmd+/: every shortcut, searchable |
 |---|---|
@@ -79,7 +91,7 @@ you.
 | Asks, Inbox, Linear, Tasks | the buttons right of `+`, or `cmd+shift+a`, `cmd+alt+i`, `cmd+alt+l`, `cmd+alt+t` | the agents' questions, your inbox, your Linear issues, your tasks |
 | Middle click | on a tab or an agent row | Herdr asks, then closes that tab |
 | Panels | `ctrl+space` then `f`, `d`, `G`, `b`, `I`, `u`, `v` | Files, review, graph, GitHub, issues, omp usage, Blueprint |
-| Bottom bar | look at it | agents by state, CPU, RAM, GPU; Claude gauges on a Claude terminal only |
+| Bottom bar | look at it | agents by state, CPU, RAM, GPU; on a Claude terminal or its chat, the account hop picks for the folder and its gauges |
 | Copy on select | select text in a terminal | it is in the clipboard |
 | Float space | `ctrl+shift+space` | a floating window with its own terminal and notes |
 
@@ -184,6 +196,8 @@ These work here because of my own setup; on yours they stay quiet.
 - Herdr can't turn off its corner notes, draw font ligatures, show a terminal
   scrollbar or select a rectangle.
 - A space can list a tab twice; the tab bar shows each tab once.
+- With a very wide active tab and about 20 tabs, the last ones go behind a
+  count ("6 ›"); a click lists them.
 
 ## Maintaining
 
