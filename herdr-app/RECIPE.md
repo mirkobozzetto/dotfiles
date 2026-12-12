@@ -2,9 +2,10 @@
 
 A keyboard-first Herdr window for a day spent with many coding agents: a
 Ctrl+Space menu that shows every key at once, a searchable shortcuts window,
-a tab bar that never hides the active tab, panels for files, review, issues
-and usage on the right, and a bottom bar that only talks about the agent you
-are looking at.
+a tab bar that uses its whole width and never hides the active tab, Cmd+E to
+turn a Claude terminal into a chat and back, panels for files, review,
+issues, Linear and the agents' questions, and a bottom bar that only talks
+about the agent you are looking at.
 
 ![Mirko](preview.png)
 
