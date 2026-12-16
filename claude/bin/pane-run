@@ -89,6 +89,13 @@ take_lock() {
   local dir=$1 owner
   if mkdir "$dir" 2>/dev/null; then echo $$ > "$dir/pid"; return 0; fi
   owner=$(cat "$dir/pid" 2>/dev/null)
+  # No owner after a minute: its taker died between mkdir and the pid. Such a
+  # lock blocked every command of the space for 5 minutes on 16/12.
+  if [ -z "$owner" ] && [ -n "$(find "$dir" -maxdepth 0 -mmin +1 2>/dev/null)" ]; then
+    rmdir "$dir" 2>/dev/null
+    mkdir "$dir" 2>/dev/null && echo $$ > "$dir/pid" && return 0
+    return 1
+  fi
   if [ -n "$owner" ] && ! kill -0 "$owner" 2>/dev/null; then
     drop_lock "$dir"
     mkdir "$dir" 2>/dev/null && echo $$ > "$dir/pid" && return 0
@@ -283,6 +290,8 @@ printf '%s\n' "$CMD" > "$cmd"
     printf 'export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=include.path GIT_CONFIG_VALUE_0=%q\n' "$GIT_CONFIG_VALUE_0"
     printf 'export GH_TOKEN="$(gh auth token -h github.com -u %q 2>/dev/null)"\n' "$HOP_GH_USER"
   fi
+  # The calling tab, for commands that must name it (device-lock.cjs take).
+  printf 'export PANE_RUN_CALLER=%q\n' "${HC_TERMINAL_ID:-}"
   # A missing folder must still write the code, or the caller waits 30 minutes
   # holding the pane lock.
   printf 'cd %q || { echo 1 > %q; exit 1; }\n' "$CWD" "$rc"
