@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Hard lock for ~/.claude/rules/pane.md: every Bash command Mirko should SEE is
+// Hard lock for ~/.claude/skills/rules-pane/SKILL.md: every Bash command Mirko should SEE is
 // rewritten to run inside a visible pane via bin/pane-run, whichever
 // multiplexer he is in - tmux or herdr. The runner picks the backend.
 //
@@ -17,6 +17,12 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
+// The file is a symlink into dotfiles: require from the real ~/.claude path,
+// and never let a missing helper break every Bash command.
+let isLongInput = () => false;
+try {
+  ({ isLongInput } = require(path.join(os.homedir(), '.claude', 'hooks', 'long-bash-to-background.cjs')));
+} catch {}
 
 const HOME = os.homedir();
 const RUNNER = path.join(HOME, '.claude', 'bin', 'pane-run');
@@ -191,16 +197,20 @@ function main() {
 
   // Silence is judged on what the agent asked for, not on rtk's rewrite: rtk
   // renames commands (`cat` -> `rtk read`) and no allow list can track that.
+  // A long command goes to the background here, the only hook that may
+  // rewrite Bash (19/12 20 h 04, Mirko : « d'office »).
+  const promote = isLongInput(toolInput);
   const skip =
     !inPane(process.env) ||
     toolInput.run_in_background === true ||
+    promote ||
     addressesPane(command) ||
     isSilent(original);
 
   const finalCommand = skip ? command : `${RUNNER} ${quote(input.cwd || process.cwd())} ${quote(command)}`;
   // Staying silent would leave an unrewritten command (a background job, a
   // plain binary) to dontAsk, which refuses what the same command in a pane gets.
-  if (finalCommand === original) {
+  if (finalCommand === original && !promote) {
     emit({
       permissionDecision: decision === 'ask' ? 'ask' : 'allow',
       permissionDecisionReason: decision === 'ask' ? 'In the Bash ask list' : 'Not in the Bash deny list',
@@ -210,8 +220,8 @@ function main() {
 
   emit({
     permissionDecision: decision === 'ask' ? 'ask' : 'allow',
-    permissionDecisionReason: skip ? 'rtk rewrite' : 'Runs in a visible pane',
-    updatedInput: { ...toolInput, command: finalCommand },
+    permissionDecisionReason: promote ? 'Long command, sent to the background' : skip ? 'rtk rewrite' : 'Runs in a visible pane',
+    updatedInput: { ...toolInput, command: finalCommand, ...(promote ? { run_in_background: true } : {}) },
   });
 }
 
