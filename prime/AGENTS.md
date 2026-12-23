@@ -103,25 +103,6 @@ Prefer plain hyphens over em-dashes and en-dashes. Wrap prose at 80 columns
 where practical; paths, URLs, tables, and code follow their natural format.
 Comments explain non-obvious reasons, not what the code already says.
 
-## GitNexus code context
-
-For substantial codebase exploration, debugging, call-flow analysis, or changes
-spanning existing symbols, load the installed gitnexus-context skill without
-waiting for the user to name GitNexus. Match the repository's canonical path to
-list_repos, check index freshness, then use the smallest relevant graph query.
-Before changing indexed symbols, inspect upstream impact; before a requested
-commit, use detect_changes when the repository is indexed. Corroborate graph
-results against current source and tests. Skip graph calls for trivial prose or
-small direct lookups unless repository instructions require them.
-
-For an already indexed repository relevant to the task, refresh a stale index
-automatically without asking. Confirm its canonical path first and preserve its
-existing indexing options. Avoid refreshes for trivial work that does not need
-the graph. Ask only before first-time indexing of a new repository. Never index
-the launch directory merely because it is the current directory. Report failed
-refreshes or unavailable tools; do not rely silently on stale or partial results.
-These are workflow instructions, not an automatic hook or a security guarantee. Do not claim that zero graph hits prove safety.
-
 ## Visible Herdr commands
 
 When HERDR_ENV=1 and HERDR_PANE_ID is set, automatically load the installed

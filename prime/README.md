@@ -1,16 +1,15 @@
 # Prime Agent configuration
 
 Portable snapshot of my Prime Agent setup, tested with Prime Agent 0.9.4
-and GitNexus 1.6.11 on macOS. This is configuration, not a fork of Prime.
+on macOS. This is configuration, not a fork of Prime.
 
 ## Included
 
 - Six Astra/Sol model + effort profiles through `openai-codex`.
 - Normal/Plan modes independent of model, effort, and available tools.
 - Arsenal routing and Espresso concise-policy overlays, enabled by default.
-- Native GitNexus stdio MCP integration with a restricted tool list.
 - Shared operating instructions, interactive questionnaires, and a one-tier-down delegation policy.
-- Prime-specific Arsenal skills and resources, plus GitNexus context guidance.
+- Prime-specific Arsenal skills and resources.
 - An optional, version-specific daemon keyboard workaround.
 
 No credentials, conversations, session state, memories, caches, local indexes,
@@ -20,8 +19,7 @@ changes made by Prime to your local settings do not automatically sync here.
 ## Install safely
 
 Install Prime Agent using its official instructions and authenticate locally.
-Install GitNexus separately if you want code-graph integration. Both
-`prime-agent` and `gitnexus` must be on the PATH inherited by Prime's service.
+`prime-agent` must be on the PATH inherited by Prime's service.
 The model identifiers are specific to my account/catalog: adjust them in
 `settings.json` and `extensions/model-presets.ts` if unavailable to you.
 
@@ -42,9 +40,7 @@ extensions, and private data. Do not symlink or copy the whole `~/.prime/agent`
 directory. The root dotfiles installer deliberately does not install this
 snapshot or overwrite your running Prime configuration.
 
-Authenticate with Prime locally; never put tokens in this repository. The public
-GitNexus command is `gitnexus`, not a machine-specific absolute path. Disable or
-remove its MCP entry if you do not install it.
+Authenticate with Prime locally; never put tokens in this repository.
 
 ### Optional personal skills
 
@@ -236,26 +232,6 @@ No silent provider substitution; difficult tasks can justify an explained
 exception. Simple work stays on the parent. Astra Low -> Sol Low was verified
 against actual session records; this is not a claim that every combination
 has been live-tested.
-
-## GitNexus
-
-Prime uses GitNexus proactively for substantive code exploration, debugging,
-call-flow and impact analysis. No user reminder is needed. Existing relevant
-indexes are refreshed on demand with `gitnexus analyze --index-only`, without
-routine approval or generated instruction changes. There is no watcher,
-recurring service, automatic wiki generation, or upload. First-time indexing
-still needs approval; Plan remains read-only.
-
-The agent verifies freshness, checks refresh results, retrieves graph context,
-and corroborates it against current source and tests. Partial results are
-reported, not treated as proof of safety. This is an instruction-driven workflow,
-not an enforced tool hook or a guarantee that every task invokes GitNexus.
-
-Verification: `dotfiles` was rebuilt in index-only mode. Native MCP search
-returned the Prime delegation symbols and context resolved `select_model` at
-the correct source location. The previous partial FTS error disappeared. The
-analyzer still reports unsupported cross-language field links; source checks
-remain necessary for those cases.
 
 ## Exa
 

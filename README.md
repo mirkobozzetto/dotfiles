@@ -35,7 +35,7 @@ written down at the bottom.
 | **pane-run** | agent commands run in a pane you can see, not in the agent's hidden shell |
 | **omp** | [omp](https://omp.sh), the harness I am on right now: its config lives here, plus a local page that configures the `Ctrl+P` model cycle - see [omp/README.md](omp/README.md) |
 | **pi** | [pi](https://pi.dev), the minimal harness omp forked from: config, global rules and the pane-run extension - see [pi/README.md](pi/README.md) |
-| **Prime Agent** | portable profiles, Normal/Plan modes, Arsenal/Espresso and GitNexus - see [prime/README.md](prime/README.md) |
+| **Prime Agent** | portable profiles, Normal/Plan modes, Arsenal/Espresso - see [prime/README.md](prime/README.md) |
 | | plus yazi, lazygit + delta, gitmux, starship, zed |
 
 ## Install
