@@ -67,7 +67,6 @@ export function CloseKeys() {
 	const { live, project, tabs, at } = usePlaces();
 	const [closing, setClosing] = usePageSlot(ClosingTabs);
 	const [closed, setClosed] = usePageSlot(ClosedTabs);
-	const { t } = useMessages(messages);
 	const links = useLinks();
 
 	const home = useWorkspace(project?.workspace, CHILDREN);
@@ -95,8 +94,8 @@ export function CloseKeys() {
 		const presence = held?.data.children.rows.find((row) => row.workspace === tab?.workspace)?.presence;
 		if (tab === undefined || project === undefined || move === undefined || presence?.kind !== "present") return;
 		if (!commandsAt(null).some(({ command }) => command === PI_ARCHIVE)) return;
-		// A failed result is what Pi's own notice says.
-		if (isMain(tab)) return Promise.resolve({ kind: "failed", error: t("mainStays") });
+		// Silent: Pi has only its red failure notice to say so, and nothing failed.
+		if (isMain(tab)) return;
 
 		const session = tab.workspace;
 		const close = async () => {

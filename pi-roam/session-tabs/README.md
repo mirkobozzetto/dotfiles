@@ -30,7 +30,7 @@ page. From outside every project, down leads to the first and up to the last.
 
 Closing a tab archives its session, as Pi's own Archive session does, and shows the tab on its right, else on its left,
 else the project's page. A session at work is asked about first: archiving stops its work, and a reopened one goes on
-with it. The main tab never closes. With nothing to close (Home, Settings, a sheet open over the page) the key does
+with it. The main tab never closes: the key does nothing there. With nothing to close (Home, Settings, a sheet open over the page) the key does
 nothing, and the Mac app's window stays open: the page gets `mod+w` before the app's File menu, whose Close acts only on
 a key the page leaves. The window still closes where the page cannot take the key: while it loads, during Pi's guided
 tour, or with the focus inside an embedded frame (an HTML widget). A web browser keeps `mod+w` for itself.

@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "mirko.session-tabs",
-	"version": "0.4.0",
+	"version": "0.4.1",
 	"title": "Session tabs",
 	"description": "The sessions of the shown session's project as a row of tabs in the title bar, with keys to walk through them and through the projects, close a tab and reopen it. A new window opens on the last session shown.",
 	"icon": "layers",
