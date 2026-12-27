@@ -51,9 +51,19 @@ changed in Settings, Keyboard shortcuts. Three limits, all Pi's rules:
 - An editor that handles a key itself keeps it (a document's editor may still select with the arrows).
 - In a terminal pane, `ctrl+space` belongs to the terminal.
 
+## Opening a window
+
+A page load that starts at `/`, as the Mac app's new window does, shows the session last shown on this device, whatever its
+project, with no Home before it. Archived or gone meanwhile, it gives way to its project's main session, else to the newest
+one there, else to Home.
+
+Home stays one move away: a click, Back or its command shows it, and so does a reload there. Any other address is left
+alone. Pi's own Start app setting picks an app, never a session, so it can't do this.
+
 ## How it works
 
-`web.tsx` draws the row, `close.tsx` closes and reopens tabs, `places.ts` says where the person is.
+`web.tsx` draws the row, `close.tsx` closes and reopens tabs, `arrive.tsx` opens a new
+window on the last session, `places.ts` says where the person is.
 
 `web.tsx` replaces `TitleBarView`, the title bar's look, with the built-in bar whose title is the row. A `TitleBarItem`
 would fold into ⋯ as soon as it is wide; the title's place takes the room left and never folds. In a browser the bar

@@ -20,6 +20,8 @@ export type Places = {
 	/** Every live place, the ones being closed too; `undefined` while the list loads. */
 	readonly live: ReadonlySet<WorkspaceId> | undefined;
 	readonly shown: WorkspaceId | undefined;
+	/** The shown place where it is a live session, in a project or not. */
+	readonly shownSession: WorkspaceId | undefined;
 	readonly project: RolePlaceRow | undefined;
 	/** The project's tabs, and the shown one's index among them: -1 where no tab shows. */
 	readonly tabs: readonly RolePlaceRow[];
@@ -53,7 +55,15 @@ export function usePlaces(): Places {
 		(each) => each.workspace === shown || all.sessionsOf(each).some((session) => session.workspace === shown),
 	);
 	const tabs = project === undefined ? [] : all.sessionsOf(project);
-	return { ...all, shown, project, tabs, at: tabs.findIndex((tab) => tab.workspace === shown) };
+	const isSession = rows?.some((row) => row.workspace === shown && row.kind === SessionWorkspace.name);
+	return {
+		...all,
+		shown,
+		shownSession: isSession ? shown : undefined,
+		project,
+		tabs,
+		at: tabs.findIndex((tab) => tab.workspace === shown),
+	};
 }
 
 /** The sidebar's order: by name at each level, a project before those inside it. */

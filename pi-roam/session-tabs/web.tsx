@@ -5,7 +5,8 @@
 // one place there that takes the room left over and never folds into ⋯, and the marked tab already names what shows.
 // Where an app shares the window's top row (a browser), the row is the chrome's region, so the app draws below it.
 // Outside a project's session, and on a phone, the bar is the built-in one.
-// `close.tsx` closes and reopens tabs, `places.ts` says where the person is.
+// `close.tsx` closes and reopens tabs, `arrive.tsx` opens a new window on the last session, `places.ts` says where the
+// person is.
 
 import { defineFacet, int, nul, type RolePlaceRow, Translations, union, WorkspaceId } from "@earendil-works/pi-roam/v1";
 import {
@@ -25,6 +26,7 @@ import {
 import { TitleBarView, type TitleBarViewProps, useTitleRowRegion } from "@earendil-works/pi-roam/v1/web/chrome";
 import { markOf, type RowStatus, reasonOf, SessionMark } from "@earendil-works/pi-roam/v1/web/sessions";
 import { useEffect, useState } from "react";
+import { ArriveOnLastSession } from "./arrive.tsx";
 import { CloseKeys, closeCommands } from "./close.tsx";
 import { messages } from "./messages.ts";
 import { usePlaces } from "./places.ts";
@@ -75,6 +77,7 @@ export default defineFacet((_host, self) => {
 	command(self, GoToSession);
 	closeCommands(self);
 	pageHold(self, CloseKeys);
+	pageHold(self, ArriveOnLastSession);
 	self.contribute(Components, [componentOf(TitleBarView, BarWithTabs, { replaces: true })]);
 });
 
