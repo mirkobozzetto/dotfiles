@@ -1,0 +1,70 @@
+/* The row of session tabs in the title bar's title place (web.tsx). Elanor's tokens only. */
+
+/* It takes the room the bar's other pieces leave, however many tabs there are, and scrolls inside it. */
+.row {
+	align-items: center;
+	align-self: stretch;
+	display: flex;
+	flex: 1 1 0;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	min-inline-size: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+/* The top row a browser shares with the app: the bar there lets presses through to the app and draws nothing, so the
+   row takes its own presses, covers the app's lines under it, and lets a host's window drag from its empty end. */
+[data-top-bar="row"] > .row {
+	--app-region: drag;
+
+	background: var(--semantic-color-background-canvas);
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+	pointer-events: auto;
+}
+
+.tab {
+	align-items: center;
+	block-size: var(--semantic-dimension-size-medium);
+	border-radius: var(--semantic-dimension-radius-small);
+	box-sizing: border-box;
+	color: var(--semantic-color-text-secondary);
+	display: flex;
+	flex: none;
+	font: var(--semantic-typography-ui-primary);
+	gap: var(--semantic-dimension-space-gap-small);
+	max-inline-size: calc(6 * var(--semantic-dimension-size-large));
+	padding-inline: var(--semantic-dimension-space-control-padding-inline-small);
+	text-decoration: none;
+}
+
+.name {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+@media (hover: hover) {
+	.tab:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.tab[aria-current] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+/* Inside the tab: the row would clip a ring drawn outside. */
+.tab:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-halo));
+}
+
+@media (forced-colors: active) {
+	.tab[aria-current] {
+		outline: var(--semantic-dimension-border-width-default) solid Highlight;
+		outline-offset: calc(-1 * var(--semantic-dimension-border-width-default));
+	}
+}

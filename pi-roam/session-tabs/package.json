@@ -1,0 +1,9 @@
+{
+	"name": "mirko-session-tabs",
+	"version": "0.3.0",
+	"private": true,
+	"type": "module",
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	}
+}

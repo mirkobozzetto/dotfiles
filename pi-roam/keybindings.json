@@ -14,7 +14,8 @@
 	"pi.providers.thinking-level": { "add": ["ctrl+space r"] },
 	"pi.coding.settings": { "add": ["ctrl+space shift+s"] },
 	"pi.files.browse": { "add": ["ctrl+space f"] },
-	"pi.terminals.new": { "add": ["ctrl+space a"] },
+	// mod+shift+t reopens a closed tab: the session-tabs plugin has it.
+	"pi.terminals.new": { "add": ["ctrl+space a"], "remove": ["mod+shift+t"] },
 	"pi.layout.focus-left": { "add": ["ctrl+space h"] },
 	"pi.layout.focus-down": { "add": ["ctrl+space j"] },
 	"pi.layout.focus-up": { "add": ["ctrl+space k"] },

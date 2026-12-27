@@ -1,0 +1,74 @@
+# Session tabs
+
+The sessions of a project as a row of tabs at the top of the window, as Herdr shows them. A page-only plugin for Pi Roam
+1.12.
+
+![The row of tabs, light](docs/light.png)
+
+- The row shows the sessions of the shown session's project, oldest first. A session whose name ends with "principal"
+  always comes first. The shown one is marked, and a click opens another.
+- A mark after the name says that the session works (three dots), has an answer you have not read (a blue dot) or
+  failed. No mark: nothing new. The marks are Pi's own, the ones of the sidebar.
+- When the tabs don't fit, the row scrolls sideways and keeps the shown tab in sight.
+- There is no row outside a project's session, nor on a phone.
+
+## Keys
+
+| Command | Key |
+| --- | --- |
+| Next session, round | `mod+shift+right`, `ctrl+space n` |
+| Previous session, round | `mod+shift+left`, `ctrl+space p` |
+| Go to session by number | `ctrl+space 1` to `ctrl+space 9` |
+| Next project, round | `mod+shift+down` |
+| Previous project, round | `mod+shift+up` |
+| Close tab | `mod+w` |
+| Reopen closed tab | `mod+shift+t` |
+
+`mod` is Cmd on a Mac. The projects follow the sidebar's order, a project before those inside it, folded or not. A
+project opens on the session last shown in it on this device, else its main session, else its first one, else its own
+page. From outside every project, down leads to the first and up to the last.
+
+Closing a tab archives its session, as Pi's own Archive session does, and shows the tab on its right, else on its left,
+else the project's page. A session at work is asked about first: archiving stops its work, and a reopened one goes on
+with it. The main tab never closes. With nothing to close (Home, Settings, a sheet open over the page) the key does
+nothing, and the Mac app's window stays open: the page gets `mod+w` before the app's File menu, whose Close acts only on
+a key the page leaves. The window still closes where the page cannot take the key: while it loads, during Pi's guided
+tour, or with the focus inside an embedded frame (an HTML widget). A web browser keeps `mod+w` for itself.
+
+Reopening brings back the last tab closed with this key on this device, up to 20 of them. Sessions archived elsewhere are
+in Pi's own Restore session. Pi gives `mod+shift+t` to New terminal, which wins in a session, so `keybindings.json` has to
+take it back:
+
+```json
+"pi.terminals.new": { "remove": ["mod+shift+t"] }
+```
+
+The keys work from the message field too, where the arrows then no longer select text, and the draft stays. They can be
+changed in Settings, Keyboard shortcuts. Three limits, all Pi's rules:
+
+- The command nearest to the focus wins: a key given in `keybindings.json` to a command of the pane
+  (`pi.layout.next-tab`) beats the same key here.
+- An editor that handles a key itself keeps it (a document's editor may still select with the arrows).
+- In a terminal pane, `ctrl+space` belongs to the terminal.
+
+## How it works
+
+`web.tsx` draws the row, `close.tsx` closes and reopens tabs, `places.ts` says where the person is.
+
+`web.tsx` replaces `TitleBarView`, the title bar's look, with the built-in bar whose title is the row. A `TitleBarItem`
+would fold into ⋯ as soon as it is wide; the title's place takes the room left and never folds. In a browser the bar
+shares the window's top row with the coding app, so the row declares itself taken there (`useTitleRowRegion`) and the
+app draws its pane tabs just below. Only one plugin can replace the title bar's look: another one doing so would
+conflict with this one.
+
+The projects and their sessions come from Pi's live list of every place (`RolePlaces`), the marks from the shown project's
+children. The tabs are ordered by id: a list row carries no creation date, and Pi mints its ids in time order (UUIDv7).
+The session last shown in each project is a page slot, kept per person and device.
+
+## Install
+
+```sh
+pi-roam plugin install ~/dotfiles/pi-roam/session-tabs
+```
+
+The folder is watched: after an edit, press Apply on the Plugins page.
