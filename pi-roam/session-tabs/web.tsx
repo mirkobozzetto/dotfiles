@@ -46,6 +46,7 @@ import { isMain, LastSession, type Places, usePlaces } from "./places.ts";
 import { sessionTabsPlugin } from "./plugin.ts";
 import { useReorder } from "./reorder.tsx";
 import { sidebar } from "./sidebar.tsx";
+import { sidebarKeys } from "./sidebar-keys.tsx";
 import { SessionTab } from "./tab.tsx";
 import styles from "./web.module.css";
 
@@ -109,6 +110,7 @@ export default defineFacet((host, self) => {
 	command(self, GoToSession);
 	closeCommands(self);
 	fullView(self);
+	sidebarKeys(self);
 	pageHold(self, CloseKeys);
 	pageHold(self, ArriveOnLastSession);
 	self.contribute(Components, [componentOf(TitleBarView, BarWithTabs, { replaces: true })]);

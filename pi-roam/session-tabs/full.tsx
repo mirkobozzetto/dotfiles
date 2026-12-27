@@ -47,6 +47,14 @@ export function fullView(self: FacetSelf): void {
 	pageHold(self, FullViewKey);
 }
 
+/** Whether the conversation stands alone now: not while it is on but another page shows. */
+export function useFullView(): boolean {
+	const { shownSession } = usePlaces();
+	const [full] = usePageSlot(Shown);
+	const view = useSessionView();
+	return !useNarrowViewport() && full !== undefined && shownSession !== undefined && view === "chat";
+}
+
 /** Handles the key and marks the page; draws nothing. */
 function FullViewKey() {
 	const { shownSession: session } = usePlaces();
@@ -55,13 +63,13 @@ function FullViewKey() {
 	const [full, setFull] = usePageSlot(Shown);
 	const links = useLinks();
 	const chat = view === "chat";
+	const on = useFullView();
 
 	useEffect(() => {
 		if (full === undefined || session === undefined || full.reached === chat) return;
 		setFull(chat ? { ...full, reached: true } : undefined);
 	}, [full, setFull, session, chat]);
 
-	const on = full !== undefined && session !== undefined && chat && !narrow;
 	useLayoutEffect(() => {
 		if (!on) return;
 		const { classList } = document.documentElement;

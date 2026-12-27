@@ -67,6 +67,9 @@ changed in Settings, Keyboard shortcuts. Three limits, all Pi's rules:
 - An editor that handles a key itself keeps it (a document's editor may still select with the arrows).
 - In a terminal pane, `ctrl+space` belongs to the terminal.
 
+`mod+b` given to Pi's Show sidebar and Hide sidebar in `keybindings.json` works from the message field too: Pi's field
+cancels that key, to keep the browser from making the text bold, and Pi then leaves it alone.
+
 ## Full view
 
 `mod+shift+enter` in a session leaves the title bar and the conversation; the same key brings the rest back as it was: the
@@ -76,7 +79,8 @@ a terminal and a widget go on. The draft, the cursor and the line being read sta
 ![Full view](docs/full-view.png)
 
 It holds from one session to the next. A reload ends it, and so does another view asked for in the session (a file's
-link), which would open out of sight. Home, Settings and boards keep their sidebar. Asked for from a pane beside the chat,
+link), which would open out of sight. Home, Settings and boards keep their sidebar. Show sidebar
+and Hide sidebar do nothing meanwhile, by any key: the change would only show at the end. Asked for from a pane beside the chat,
 it moves the focus to the chat, which ends that pane's zoom, as Pi does.
 
 Pi gives `mod+shift+enter` to the chat mode of the message field, which hears it first, so `keybindings.json` has to take
@@ -97,7 +101,7 @@ alone. Pi's own Start app setting picks an app, never a session, so it can't do 
 
 ## How it works
 
-`web.tsx` draws the row, `tab.tsx` one tab, `account.tsx` its logo, `reorder.tsx` its drag, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs, `full.tsx` is the full view and `reading.ts` keeps the line being read there, `arrive.tsx` opens a new
+`web.tsx` draws the row, `tab.tsx` one tab, `account.tsx` its logo, `reorder.tsx` its drag, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs, `sidebar-keys.tsx` the keys of the sidebar, `full.tsx` is the full view and `reading.ts` keeps the line being read there, `arrive.tsx` opens a new
 window on the last session, `places.ts` says where the person is.
 
 `web.tsx` replaces `TitleBarView`, the title bar's look, with the built-in bar whose title is the row. A `TitleBarItem`

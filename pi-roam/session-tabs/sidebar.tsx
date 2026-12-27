@@ -20,6 +20,7 @@ import { AccountLogo, useAccount, useProviders } from "./account.tsx";
 import { usePlaces } from "./places.ts";
 import { sessionTabsPlugin } from "./plugin.ts";
 import { useReorder } from "./reorder.tsx";
+import { SidebarStays } from "./sidebar-keys.tsx";
 import styles from "./web.module.css";
 import { wrapIn } from "./wrap.ts";
 
@@ -99,6 +100,7 @@ function Arranged({ model, BuiltIn }: RailProps & { readonly BuiltIn: ComponentT
 	const line = useReorder(area, "y", rowAt, { movableWith, move });
 	return (
 		<div className={styles.sidebar} ref={setArea}>
+			<SidebarStays />
 			<BuiltIn model={arranged} />
 			{line}
 		</div>
