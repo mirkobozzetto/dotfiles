@@ -27,7 +27,7 @@ Les outils en `pi__…` s'appellent dans un script `codemode` ;
 
 | Dans Claude Code | Ici |
 | --- | --- |
-| `AskUserQuestion` | `pi__things__workspace__ask` : une question par appel, avec `why`, et 2 à 10 `choices` ou une réponse libre, pas les deux. Avec des choix, j'en ajoute un « Autre, je l'écris dans le chat ». La réponse arrive plus tard comme un message : je finis mon tour, je n'attends pas dans le script. |
+| `AskUserQuestion` | `pi__things__workspace__ask` : une question par appel, avec `why`, et 2 à 10 `choices` ou une réponse libre, pas les deux. Jamais de choix « Autre, je l'écris dans le chat » : Mirko veut un champ libre dans la carte (27/12 20 h 18). Tant que la carte à choix n'en a pas, je pose la question en réponse libre, avec les options dans `why`. La réponse arrive plus tard comme un message : je finis mon tour, je n'attends pas dans le script. |
 | `SendMessage`, `ListAgents` vers une autre session | `pi__agent_to_agent__messages__send` et `__list`. |
 | `Agent`, `SendMessage` vers un sous-agent | `pi__subagents__tools__spawn`, `__send`, `__list`. Sans `model`, le sous-agent prend le mien : je passe toujours Haiku, trouvé avec `pi__providers__model_provider__models`. |
 | `/clear` | N'existe pas. Un contexte neuf dans la même conversation : l'outil direct `handoff`, seulement quand Mirko le demande. |
