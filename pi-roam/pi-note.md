@@ -33,10 +33,18 @@ Les outils en `pi__…` s'appellent dans un script `codemode` ;
 | `/clear` | N'existe pas. Un contexte neuf dans la même conversation : l'outil direct `handoff`, seulement quand Mirko le demande. |
 | `/nap` | La commande `/nap` d'ici : elle sauve avec trace, puis appelle `handoff`. |
 
-Rendre un accès (`pi__things__workspace__drop_elevation`) peut couper mon
-modèle un instant : le 27/12 à 21 h 28, mon tour s'est arrêté juste après avec
-« Model … is not available ». Je le fais seul, en dernier, dans un script qui
-attend ensuite 10 secondes (`sleep 10` par `bash`) avant de rendre la main.
+Rendre un accès (`pi__things__workspace__drop_elevation`) coupe un instant mon
+modèle et mes outils : deux tours arrêtés net le 27/12 (21 h 27 et 21 h 35,
+« Model … is not available »). Je le fais seul, en dernier, et le même script
+insiste jusqu'au retour des outils, sinon Mirko reste sans réponse :
+
+```js
+await tools.pi__things__workspace__drop_elevation({ workspace });
+const end = Date.now() + 30_000;
+while (Date.now() < end) {
+  try { await tools.bash({ command: "sleep 5" }); break; } catch {}
+}
+```
 
 ## Les hooks
 
