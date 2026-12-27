@@ -12,6 +12,14 @@ j'aimerais que ce dont je te parle, tu essayes de me le démontrer ou de me
 montrer que c'est possible, ou pas possible. »). Les garde-fous et la liste
 des go restent les mêmes.
 
+## Répondre
+
+« À toi » n'apparaît que si Mirko a vraiment un geste à faire ; jamais
+« À toi : Rien » (Mirko, 27/12 20 h 02 : « ne sert un peu à rien »). Cela
+remplace le « ou Rien » de « Répondre » plus haut. Le reste de la forme lui
+plaît : « assez synthétique, assez agréable ». Une question posée en passant
+reçoit une réponse en phrases courtes, sans liste forcée.
+
 ## Les outils
 
 Les outils en `pi__…` s'appellent dans un script `codemode` ;
