@@ -1,9 +1,9 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "mirko.session-tabs",
-	"version": "0.4.1",
+	"version": "0.5.0",
 	"title": "Session tabs",
-	"description": "The sessions of the shown session's project as a row of tabs in the title bar, with keys to walk through them and through the projects, close a tab and reopen it. A new window opens on the last session shown.",
+	"description": "The sessions of the shown session's project as a row of tabs in the title bar, each with its model's logo and what its agent is doing, with keys to walk through them and through the projects, close a tab and reopen it. A new window opens on the last session shown.",
 	"icon": "layers",
-	"requires": ["pi.chrome", "pi.coding", "pi.commands", "pi.sessions"]
+	"requires": ["pi.chrome", "pi.coding", "pi.commands", "pi.providers", "pi.sessions", "pi.transcript"]
 }

@@ -6,6 +6,7 @@ export const messages = sessionTabsPlugin.messages({
 	en: {
 		tabs: "Sessions of this project",
 		unnamed: "New session",
+		asks: "Waiting for your answer",
 		next: "Next session",
 		previous: "Previous session",
 		nextProject: "Next project",
@@ -19,6 +20,7 @@ export const messages = sessionTabsPlugin.messages({
 	fr: {
 		tabs: "Sessions de ce projet",
 		unnamed: "Nouvelle session",
+		asks: "Attend votre réponse",
 		next: "Session suivante",
 		previous: "Session précédente",
 		nextProject: "Projet suivant",

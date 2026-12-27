@@ -5,10 +5,20 @@
 // one place there that takes the room left over and never folds into ⋯, and the marked tab already names what shows.
 // Where an app shares the window's top row (a browser), the row is the chrome's region, so the app draws below it.
 // Outside a project's session, and on a phone, the bar is the built-in one.
-// `close.tsx` closes and reopens tabs, `arrive.tsx` opens a new window on the last session, `places.ts` says where the
+// `tab.tsx` draws one tab, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs, `arrive.tsx` opens a new window on the last session, `places.ts` says where the
 // person is.
 
-import { defineFacet, int, nul, type RolePlaceRow, Translations, union, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import {
+	defineFacet,
+	int,
+	nul,
+	type RolePlaceRow,
+	type ThingListRow,
+	Translations,
+	union,
+	WorkspaceId,
+} from "@earendil-works/pi-roam/v1";
+import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
 import {
 	type Command,
 	Components,
@@ -21,16 +31,18 @@ import {
 	useHost,
 	useLinks,
 	useMessages,
+	useThings,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
 import { TitleBarView, type TitleBarViewProps, useTitleRowRegion } from "@earendil-works/pi-roam/v1/web/chrome";
-import { markOf, type RowStatus, reasonOf, SessionMark } from "@earendil-works/pi-roam/v1/web/sessions";
 import { useEffect, useState } from "react";
 import { ArriveOnLastSession } from "./arrive.tsx";
+import { useAsking } from "./asks.ts";
 import { CloseKeys, closeCommands } from "./close.tsx";
 import { messages } from "./messages.ts";
 import { usePlaces } from "./places.ts";
 import { sessionTabsPlugin } from "./plugin.ts";
+import { SessionTab } from "./tab.tsx";
 import styles from "./web.module.css";
 
 const NextSession: Command = {
@@ -124,6 +136,8 @@ function around<Row>(rows: readonly Row[], index: number): Row | undefined {
 }
 
 const CHILDREN = ["children"] as const;
+const MODEL_PROVIDERS = { kind: ModelProvider };
+const NO_PROVIDERS: readonly ThingListRow[] = [];
 
 /** The row: one link per session, scrolling sideways, the shown one marked and kept in sight. */
 function Tabs({
@@ -136,10 +150,12 @@ function Tabs({
 	readonly shown: WorkspaceId;
 }) {
 	const { t } = useMessages(messages);
-	const links = useLinks();
 	// The marks' facts: the project's children, the list the sidebar holds too.
 	const hold = useWorkspace(project, CHILDREN);
 	const children = hold.kind === "ready" ? hold.held.data.children.rows : [];
+	const listed = useThings(project, MODEL_PROVIDERS);
+	const providers = listed.kind === "loading" ? undefined : listed.kind === "ready" ? listed.rows : NO_PROVIDERS;
+	const asking = useAsking();
 	const [row, setRow] = useState<HTMLElement | null>(null);
 	useTitleRowRegion(row);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: another tab shown is what scrolls the row.
@@ -151,25 +167,17 @@ function Tabs({
 			{tabs.map(({ workspace, name }) => {
 				const presence = children.find((child) => child.workspace === workspace)?.presence;
 				return (
-					<a
-						aria-current={workspace === shown ? "page" : undefined}
-						className={styles.tab}
-						data-session-tab={workspace}
-						href={links.href({ kind: "workspace", workspace })}
+					<SessionTab
+						asks={asking.has(workspace)}
 						key={workspace}
-						title={name}
-					>
-						<span className={styles.name}>{name || t("unnamed")}</span>
-						{presence?.kind === "present" ? <Mark status={presence} /> : null}
-					</a>
+						name={name}
+						providers={providers}
+						session={workspace}
+						shown={workspace === shown}
+						status={presence?.kind === "present" ? presence : undefined}
+					/>
 				);
 			})}
 		</nav>
 	);
-}
-
-/** Whether the session works, answered and waits to be read, or failed; nothing while there is nothing to say. */
-function Mark({ status }: { readonly status: RowStatus }) {
-	const shown = markOf(status);
-	return shown === "idle" ? null : <SessionMark reason={reasonOf(status)} status={shown} />;
 }

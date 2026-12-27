@@ -7,8 +7,10 @@ The sessions of a project as a row of tabs at the top of the window, as Herdr sh
 
 - The row shows the sessions of the shown session's project, oldest first. A session whose name ends with "principal"
   always comes first. The shown one is marked, and a click opens another.
-- A mark after the name says that the session works (three dots), has an answer you have not read (a blue dot) or
-  failed. No mark: nothing new. The marks are Pi's own, the ones of the sidebar.
+- Each tab starts with the logo of its model's provider, Claude's in its brand's colour. It follows a change of model or
+  account. A provider without a logo leaves no gap. On hover: the model, the account's name and the state in words.
+- After the name, a shape says what the session is doing: Pi's moving mark at work, a question mark while it waits for
+  your answer to a question, a blue dot for an answer not read yet, a circled exclamation mark when it failed.
 - When the tabs don't fit, the row scrolls sideways and keeps the shown tab in sight.
 - There is no row outside a project's session, nor on a phone.
 
@@ -62,7 +64,7 @@ alone. Pi's own Start app setting picks an app, never a session, so it can't do 
 
 ## How it works
 
-`web.tsx` draws the row, `close.tsx` closes and reopens tabs, `arrive.tsx` opens a new
+`web.tsx` draws the row, `tab.tsx` one tab, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs, `arrive.tsx` opens a new
 window on the last session, `places.ts` says where the person is.
 
 `web.tsx` replaces `TitleBarView`, the title bar's look, with the built-in bar whose title is the row. A `TitleBarItem`
@@ -70,6 +72,11 @@ would fold into ⋯ as soon as it is wide; the title's place takes the room left
 shares the window's top row with the coding app, so the row declares itself taken there (`useTitleRowRegion`) and the
 app draws its pane tabs just below. Only one plugin can replace the title bar's look: another one doing so would
 conflict with this one.
+
+A tab reads its model from the session's agent thing (`useSessionAgent`), which the server answers from its own rows: no
+session's worker starts for it. The project's providers are one list, the open questions one read of the Inbox, both
+shared by all tabs. Pi's row facts say neither the model nor a question. The last logo of each tab is kept on the device,
+so the names don't move when the row loads. Pi's mark for a failure is its unread dot in red, so a failure takes an icon.
 
 The projects and their sessions come from Pi's live list of every place (`RolePlaces`), the marks from the shown project's
 children. The tabs are ordered by id: a list row carries no creation date, and Pi mints its ids in time order (UUIDv7).

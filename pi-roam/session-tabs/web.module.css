@@ -23,6 +23,9 @@
 }
 
 .tab {
+	--logo-size: var(--semantic-dimension-size-icon);
+	--mark-size: var(--semantic-dimension-size-icon-small);
+
 	align-items: center;
 	block-size: var(--semantic-dimension-size-medium);
 	border-radius: var(--semantic-dimension-radius-small);
@@ -42,6 +45,44 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+/* Claude's logo in its brand's colour, which no Elanor token names; the others' brands are black and white, so theirs
+   take the text's. */
+.tab [data-provider-mark="anthropic"] {
+	color: #d97757;
+}
+
+/* The logos keep clear of their box's edges: less of a gap beside them looks the same as the marks'. */
+.tab [data-provider-mark] {
+	margin-inline-end: calc(-1 * var(--semantic-dimension-space-gap-x-small));
+}
+
+.mark {
+	align-items: center;
+	block-size: var(--mark-size);
+	display: inline-flex;
+	flex: none;
+	inline-size: var(--mark-size);
+	justify-content: center;
+}
+
+.mark > svg {
+	block-size: 100%;
+	inline-size: 100%;
+}
+
+.failed {
+	color: var(--semantic-color-icon-negative);
+}
+
+.asks {
+	background: var(--semantic-color-text-primary);
+	border-radius: 50%;
+	color: var(--semantic-color-background-canvas);
+	font: var(--semantic-typography-ui-tertiary);
+	font-weight: var(--semantic-font-weight-ui-emphasis);
+	line-height: 1;
 }
 
 @media (hover: hover) {
