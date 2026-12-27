@@ -33,6 +33,11 @@ Les outils en `pi__…` s'appellent dans un script `codemode` ;
 | `/clear` | N'existe pas. Un contexte neuf dans la même conversation : l'outil direct `handoff`, seulement quand Mirko le demande. |
 | `/nap` | La commande `/nap` d'ici : elle sauve avec trace, puis appelle `handoff`. |
 
+Rendre un accès (`pi__things__workspace__drop_elevation`) peut couper mon
+modèle un instant : le 27/12 à 21 h 28, mon tour s'est arrêté juste après avec
+« Model … is not available ». Je le fais seul, en dernier, dans un script qui
+attend ensuite 10 secondes (`sleep 10` par `bash`) avant de rendre la main.
+
 ## Les hooks
 
 - Aucun hook de Claude Code ne tourne de lui-même ici, et `settings.json` n'y
