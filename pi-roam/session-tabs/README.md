@@ -11,10 +11,10 @@ The sessions of a project as a row of tabs at the top of the window, as Herdr sh
   account. A provider without a logo leaves no gap. On hover: the model, the account's name and the state in words.
 - After the name, a shape says what the session is doing: Pi's moving mark at work, a question mark while it waits for
   your answer to a question, a blue dot for an answer not read yet, a circled exclamation mark when it failed.
-- Before the sessions, set apart by a hairline, come the project's boards: the HTML widgets that live in the project
-  itself, not those of a session. They are its overview and never move, however far the sessions scroll. A board opens
-  alone, across the main area, with the row still there. `mod+w` on it goes back to the last session and removes
-  nothing. A new window never opens on a board.
+- Before the sessions, set apart by a hairline, come the project's boards: Kanbanestrator's kanban boards, where that
+  plugin is installed, then the HTML widgets. They live in the project itself, not in a session. They are its overview
+  and never move, however far the sessions scroll. A board opens alone, across the main area, with the row still there.
+  `mod+w` on it goes back to the last session and removes nothing. A new window never opens on a board.
 - Drag a tab to put it elsewhere in the row. The order is kept by project, on this device, and the keys follow it. The
   main session and the boards don't move, and a new session comes last.
 - The sidebar shows the same logos before its sessions, a project's sessions in the tabs' order instead of the latest

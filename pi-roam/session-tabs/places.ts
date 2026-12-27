@@ -1,10 +1,12 @@
 // Where the person is and where a key leads, read from two things alone: the address and the live list of every place
-// (`RolePlaces`). Both are there at once, so keys pressed one after another never wait for a page to load. The widgets
-// living in the shown project itself are its boards: tabs before the sessions', each on a page of its own.
+// (`RolePlaces`). Both are there at once, so keys pressed one after another never wait for a page to load. The kanban
+// boards and the widgets living in the shown project itself are its boards: tabs before the sessions', each on a page of
+// its own.
 
 import {
 	arr,
 	compareNames,
+	type KindName,
 	map,
 	nul,
 	PI_WORKSPACE,
@@ -64,6 +66,10 @@ export type Places = {
 
 const EVERY_PLACE = {};
 const LIST = ["list"] as const;
+/** `ThingsList`'s word for no filter. */
+const EVERY_KIND = "" as KindName;
+/** What counts as a board, the first kind first. Kanbanestrator's by its name alone: that plugin may not be installed. */
+const BOARD_KINDS: readonly string[] = ["mitsuhiko.kanbanestrator.board", WidgetKind.name];
 const NO_BOARDS: readonly ThingListRow[] = [];
 
 export function usePlaces(): Places {
@@ -113,13 +119,18 @@ export function usePlaces(): Places {
 		const next = others.toSpliced(beside + (side === "after" ? 1 : 0), 0, session);
 		setOrder((now) => ({ ...now, [home.workspace]: next }));
 	};
-	const widgets = useHeld(
+	const things = useHeld(
 		ThingsList,
-		project && { workspace: project.workspace, kind: WidgetKind.name, from: "here" },
+		project && { workspace: project.workspace, kind: EVERY_KIND, from: "here" },
 		LIST,
 	);
-	const listed = widgets.kind === "ready" ? widgets.held.data.list.rows : NO_BOARDS;
-	const boards = useMemo(() => [...listed].sort((a, b) => (a.thing < b.thing ? -1 : 1)), [listed]);
+	const listed = things.kind === "ready" ? things.held.data.list.rows : NO_BOARDS;
+	const boards = useMemo(() => {
+		const kindOf = ({ kind }: ThingListRow) => BOARD_KINDS.indexOf(kind);
+		return listed
+			.filter((each) => kindOf(each) !== -1)
+			.sort((a, b) => kindOf(a) - kindOf(b) || (a.thing < b.thing ? -1 : 1));
+	}, [listed]);
 	const thing =
 		(route.kind === "target" || route.kind === "at") && route.target.kind === "thing"
 			? route.target.thing
