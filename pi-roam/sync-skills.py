@@ -34,6 +34,7 @@ NAME = re.compile(r"[\w-]+")
 
 # First source of a name wins, as in Pi Roam.
 SOURCES = [
+    Path(__file__).resolve().parent.glob("*/SKILL.md"),
     (HOME / "code/skills/arsenal/plugins").glob("*/skills/*/SKILL.md"),
     (HOME / "stuffs/espresso/skills").glob("*/SKILL.md"),
     (CLAUDE / "skills").glob("*/SKILL.md"),
