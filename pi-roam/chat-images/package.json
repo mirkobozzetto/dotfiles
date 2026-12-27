@@ -1,6 +1,6 @@
 {
 	"name": "mirko-chat-images",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"private": true,
 	"description": "Shows the pictures attached to a message as thumbnails, in the conversation and in the message being written, in place of their file chip.",
 	"keywords": ["pi-roam-plugin"],

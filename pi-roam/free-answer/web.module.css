@@ -1,0 +1,30 @@
+/* The field for one's own words, in line with the choices above it. */
+
+.own {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* The radio stands on the field's first line. */
+.own > :first-child {
+	flex: none;
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+}
+
+.field {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.field textarea {
+	display: block;
+	field-sizing: content;
+	max-block-size: 12lh;
+	resize: none;
+}
+
+/* As Pi's own card: the choices wait for a fresh read. Their place is kept, so the field does not move. */
+.choices[data-waiting] {
+	visibility: hidden;
+}

@@ -34,9 +34,9 @@ export function wrapFileChip(entry: unknown, wrapped: (parts: FileChipParts) => 
 	try {
 		page.chip = mine;
 	} catch {
-		// Frozen, or a getter.
-		return undefined;
+		// Frozen, or a getter: looked at below, as such a set may also fail without a word.
 	}
+	if (page.chip !== mine) return undefined;
 	return () => {
 		// Another plugin may have wrapped it since: its chip still draws this one, which draws the built-in one.
 		if (page.chip === mine) page.chip = BuiltIn;
