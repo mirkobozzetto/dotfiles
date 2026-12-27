@@ -1,0 +1,78 @@
+/* The request above the message box, in the dock's column. Elanor's tokens, as Pi's own request card. */
+
+.contents {
+	display: contents;
+}
+
+/* Never more than a third of the window, whatever the card's height. */
+.pinned {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	max-block-size: 33dvh;
+	min-inline-size: 0;
+}
+
+/* Nothing pinned takes no room, its gap in the dock included. */
+.pinned:not([data-pinned-request]) {
+	position: absolute;
+	inset-inline: 0;
+}
+
+.line {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-medium) var(--semantic-dimension-space-padding-x-large);
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+/* Over its card, the line is the head of the same box. */
+.pinned[data-unfolded] {
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.pinned[data-unfolded] .line {
+	border: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.title {
+	flex: 1;
+	overflow: hidden;
+	min-inline-size: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.position {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.card {
+	overflow: auto;
+	min-block-size: 0;
+	overscroll-behavior: contain;
+}
+
+.card > .contents > * {
+	border: 0;
+	padding-block-start: 0;
+}
+
+/* Mounted, out of sight, at the width it will have. */
+.away {
+	position: absolute;
+	inset-inline: 0;
+	overflow: hidden;
+	block-size: 0;
+	visibility: hidden;
+}

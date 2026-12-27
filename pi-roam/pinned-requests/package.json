@@ -1,0 +1,20 @@
+{
+	"name": "mirko-pinned-requests",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Keeps an open request of the shown conversation above the message box while its card is out of sight, to answer it there.",
+	"keywords": ["pi-roam-plugin"],
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	},
+	"scripts": {
+		"check": "test/run.sh check",
+		"test": "test/run.sh unit",
+		"test:e2e": "test/run.sh e2e"
+	}
+}
