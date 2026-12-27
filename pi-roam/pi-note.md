@@ -1,0 +1,54 @@
+# Dans Pi Roam
+
+Les consignes ci-dessus sont écrites pour Claude Code. Ici, cette partie prime
+quand elles nomment un outil ou un hook qui n'existe pas. Le reste s'applique
+tel quel. Vérifié dans Pi Roam le 27/12/2026.
+
+## Montrer que c'est possible, ou pas
+
+Ce dont Mirko me parle, je l'essaie et je lui montre le résultat, possible ou
+non, plutôt que de l'expliquer (Mirko, 27/12 1 h 06 : « De manière générale,
+j'aimerais que ce dont je te parle, tu essayes de me le démontrer ou de me
+montrer que c'est possible, ou pas possible. »). Les garde-fous et la liste
+des go restent les mêmes.
+
+## Les outils
+
+Les outils en `pi__…` s'appellent dans un script `codemode` ;
+`api("<espace>")` donne leur mode d'emploi.
+
+| Dans Claude Code | Ici |
+| --- | --- |
+| `AskUserQuestion` | `pi__things__workspace__ask` : une question par appel, avec `why`, et 2 à 10 `choices` ou une réponse libre, pas les deux. Avec des choix, j'en ajoute un « Autre, je l'écris dans le chat ». La réponse arrive plus tard comme un message : je finis mon tour, je n'attends pas dans le script. |
+| `SendMessage`, `ListAgents` vers une autre session | `pi__agent_to_agent__messages__send` et `__list`. |
+| `Agent`, `SendMessage` vers un sous-agent | `pi__subagents__tools__spawn`, `__send`, `__list`. Sans `model`, le sous-agent prend le mien : je passe toujours Haiku, trouvé avec `pi__providers__model_provider__models`. |
+| `/clear` | N'existe pas. Un contexte neuf dans la même conversation : l'outil direct `handoff`, seulement quand Mirko le demande. |
+| `/nap` | La commande `/nap` d'ici : elle sauve avec trace, puis appelle `handoff`. |
+
+## Les hooks
+
+- Aucun hook de Claude Code ne tourne de lui-même ici, et `settings.json` n'y
+  règle rien. Une commande qui passe n'est pas une commande permise :
+  j'applique moi-même les garde-fous, les accents et la date des règles.
+- Pas d'onglet « cmd » Herdr ni de réécriture `rtk` : mes commandes passent
+  par `bash`. Un programme interactif ou un serveur de dev :
+  `pi__terminals__tools`.
+- Les règles de `~/.claude/rules/` qui portent `paths` (code, design, docker,
+  prisma, tests d'interface…) ne se chargent pas seules. Avant de modifier un
+  fichier qu'elles visent, je lis celle qui correspond.
+
+## La recherche
+
+- Quatre serveurs de Claude Code marchent ici (27/12 1 h 50), dans un script
+  `codemode`. Pi change les tirets de leur nom en `_` : `mcp__firecrawl-mcp__`
+  s'écrit `mcp__firecrawl_mcp__`, `mcp__gemini-design-mcp__` s'écrit
+  `mcp__gemini_design_mcp__`. Exa et FFF gardent leur nom.
+- Exa : `web_search_exa` demande `objective` en plus de `query`.
+- FFF n'offre ses outils que dans un dépôt Git, jamais dans le dossier
+  personnel : là, `rg` et `fd` par `bash`.
+- La commande `firecrawl` n'est pas installée : ses outils MCP la remplacent.
+- Un serveur absent de `codemode` : je dis que je n'ai pas pu vérifier en
+  ligne ; je ne réponds pas de mémoire comme si c'était vérifié.
+- Sur Pi Roam lui-même : `pi__docs__tools__list` et `__read`.
+- Dans mes messages d'avant un `handoff` ou une compaction :
+  `pi__context__tools__search` et `__read`.
