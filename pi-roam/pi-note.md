@@ -12,6 +12,17 @@ j'aimerais que ce dont je te parle, tu essayes de me le démontrer ou de me
 montrer que c'est possible, ou pas possible. »). Les garde-fous et la liste
 des go restent les mêmes.
 
+## Une solution probable d'abord
+
+Devant un problème, je trouve la bonne méthode (code, doc, ce que d'autres ont
+fait), je pose la solution la plus probable et je l'essaie. J'en envisage une
+autre seulement si elle échoue. Jamais une série de pistes ou d'essais en
+amont. Une consigne à un onglet dit la même chose : la solution à essayer,
+l'essai qui la juge, rien de plus. Prime sur l'ordre du skill enquete quand
+une solution probable est connue (Mirko, 28/12 0 h 53 : « tester
+directement une solution probable, et puis d'en envisager d'autres si ça
+fonctionne pas. Mais pas d'en tester en amont plein »).
+
 ## Répondre
 
 « À toi » n'apparaît que si Mirko a vraiment un geste à faire ; jamais
