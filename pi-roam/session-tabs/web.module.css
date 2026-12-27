@@ -1,15 +1,42 @@
 /* The row of session tabs in the title bar's title place (web.tsx). Elanor's tokens only. */
 
-/* It takes the room the bar's other pieces leave, however many tabs there are, and scrolls inside it. */
+/* It takes the room the bar's other pieces leave, however many tabs there are. */
 .row {
 	align-items: center;
 	align-self: stretch;
 	display: flex;
 	flex: 1 1 0;
-	gap: var(--semantic-dimension-space-gap-xx-small);
 	min-inline-size: 0;
+}
+
+/* The sessions scroll in what the boards leave: the overview stays at the start, a hairline after it. */
+.boards,
+.sessions {
+	align-items: center;
+	align-self: stretch;
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-xx-small);
 	overflow-x: auto;
 	scrollbar-width: none;
+}
+
+.boards {
+	flex: none;
+	max-inline-size: 50%;
+}
+
+.boards::after {
+	align-self: center;
+	block-size: var(--semantic-dimension-size-icon);
+	border-inline-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	content: "";
+	flex: none;
+	margin-inline: var(--semantic-dimension-space-gap-x-small);
+}
+
+.sessions {
+	flex: 1 1 0;
+	min-inline-size: 0;
 }
 
 /* The top row a browser shares with the app: the bar there lets presses through to the app and draws nothing, so the
@@ -56,6 +83,17 @@
 /* The logos keep clear of their box's edges: less of a gap beside them looks the same as the marks'. */
 .tab [data-provider-mark] {
 	margin-inline-end: calc(-1 * var(--semantic-dimension-space-gap-x-small));
+}
+
+.board {
+	color: var(--semantic-color-icon-secondary);
+	display: inline-flex;
+	flex: none;
+}
+
+.board > svg {
+	block-size: var(--logo-size);
+	inline-size: var(--logo-size);
 }
 
 .mark {

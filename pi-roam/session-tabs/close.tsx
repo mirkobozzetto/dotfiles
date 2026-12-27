@@ -48,6 +48,11 @@ export function closeCommands(self: FacetSelf): void {
 /** Pi's Archive session: on offer only where a session is what shows, nothing over it, and the person may archive it. */
 const PI_ARCHIVE = "pi.sessions.archive";
 
+/** Pi's Copy link: on offer only where a board, or any other view, is what shows and nothing is over it. */
+const PI_COPY_LINK = "pi.things.copy-link";
+
+const offered = (id: string) => commandsAt(null).some(({ command }) => command === id);
+
 /** How many closed tabs a device remembers. */
 const REMEMBERED = 20;
 
@@ -64,7 +69,7 @@ const NO_READ = [] as const;
 
 /** Handles both keys for the page's life; draws nothing. */
 export function CloseKeys() {
-	const { live, project, tabs, at } = usePlaces();
+	const { live, project, tabs, at, board, returnTo } = usePlaces();
 	const [closing, setClosing] = usePageSlot(ClosingTabs);
 	const [closed, setClosed] = usePageSlot(ClosedTabs);
 	const links = useLinks();
@@ -89,11 +94,16 @@ export function CloseKeys() {
 	};
 
 	useCommand(CloseTab, (): CommandResult => {
+		// A board is only left: nothing of it is archived or removed.
+		if (board !== undefined && project !== undefined) {
+			if (offered(PI_COPY_LINK)) links.open({ kind: "workspace", workspace: returnTo(project) });
+			return;
+		}
 		const tab = tabs[at];
 		const move = held?.can.move;
 		const presence = held?.data.children.rows.find((row) => row.workspace === tab?.workspace)?.presence;
 		if (tab === undefined || project === undefined || move === undefined || presence?.kind !== "present") return;
-		if (!commandsAt(null).some(({ command }) => command === PI_ARCHIVE)) return;
+		if (!offered(PI_ARCHIVE)) return;
 		// Silent: Pi has only its red failure notice to say so, and nothing failed.
 		if (isMain(tab)) return;
 

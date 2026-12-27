@@ -11,8 +11,14 @@ The sessions of a project as a row of tabs at the top of the window, as Herdr sh
   account. A provider without a logo leaves no gap. On hover: the model, the account's name and the state in words.
 - After the name, a shape says what the session is doing: Pi's moving mark at work, a question mark while it waits for
   your answer to a question, a blue dot for an answer not read yet, a circled exclamation mark when it failed.
+- Before the sessions, set apart by a hairline, come the project's boards: the HTML widgets that live in the project
+  itself, not those of a session. They are its overview and never move, however far the sessions scroll. A board opens
+  alone, across the main area, with the row still there. `mod+w` on it goes back to the last session and removes
+  nothing. A new window never opens on a board.
 - When the tabs don't fit, the row scrolls sideways and keeps the shown tab in sight.
-- There is no row outside a project's session, nor on a phone.
+- There is no row outside a project's sessions and boards, nor on a phone.
+
+![A board on its own page](docs/board.png)
 
 ## Keys
 
@@ -23,6 +29,7 @@ The sessions of a project as a row of tabs at the top of the window, as Herdr sh
 | Go to session by number | `ctrl+space 1` to `ctrl+space 9` |
 | Next project, round | `mod+shift+down` |
 | Previous project, round | `mod+shift+up` |
+| The project's first board, and back to the session | `ctrl+space b` |
 | Close tab | `mod+w` |
 | Reopen closed tab | `mod+shift+t` |
 
@@ -77,6 +84,9 @@ A tab reads its model from the session's agent thing (`useSessionAgent`), which 
 session's worker starts for it. The project's providers are one list, the open questions one read of the Inbox, both
 shared by all tabs. Pi's row facts say neither the model nor a question. The last logo of each tab is kept on the device,
 so the names don't move when the row loads. Pi's mark for a failure is its unread dot in red, so a failure takes an icon.
+
+A board's page is Coding's own page of a thing; its version bar is part of Pi's widget view, which has no option to hide
+it.
 
 The projects and their sessions come from Pi's live list of every place (`RolePlaces`), the marks from the shown project's
 children. The tabs are ordered by id: a list row carries no creation date, and Pi mints its ids in time order (UUIDv7).
