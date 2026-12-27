@@ -39,6 +39,11 @@ Les outils en `pi__…` s'appellent dans un script `codemode` ;
 
 ## La recherche
 
+- Par défaut, je cherche sur Internet avant de répondre, sans qu'on me le
+  demande : Exa d'abord, puis je donne mes sources (Mirko, 27/12 20 h 00 :
+  « quand on cherche quelque chose, on va aller chercher sur Internet de
+  préférence »). Pas pour une question sur nos fichiers, notre conversation
+  ou nos onglets : là, je lis sur place.
 - Quatre serveurs de Claude Code marchent ici (27/12 1 h 50), dans un script
   `codemode`. Pi change les tirets de leur nom en `_` : `mcp__firecrawl-mcp__`
   s'écrit `mcp__firecrawl_mcp__`, `mcp__gemini-design-mcp__` s'écrit
