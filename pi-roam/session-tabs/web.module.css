@@ -74,15 +74,35 @@
 	white-space: nowrap;
 }
 
+/* The logos keep clear of their box's edges: less of a gap beside them looks the same as the marks'. */
+.logo {
+	--logo-size: var(--semantic-dimension-size-icon);
+
+	display: inline-flex;
+	flex: none;
+}
+
+.tab .logo {
+	margin-inline-end: calc(-1 * var(--semantic-dimension-space-gap-x-small));
+}
+
 /* Claude's logo in its brand's colour, which no Elanor token names; the others' brands are black and white, so theirs
    take the text's. */
-.tab [data-provider-mark="anthropic"] {
+.logo [data-provider-mark="anthropic"] {
 	color: #d97757;
 }
 
-/* The logos keep clear of their box's edges: less of a gap beside them looks the same as the marks'. */
-.tab [data-provider-mark] {
-	margin-inline-end: calc(-1 * var(--semantic-dimension-space-gap-x-small));
+/* It only hears the drags of the sidebar's rows. */
+.sidebar {
+	display: contents;
+}
+
+/* Where a dragged session lands. */
+.dropLine {
+	background: var(--semantic-color-background-fill-selected);
+	pointer-events: none;
+	position: fixed;
+	z-index: var(--semantic-number-layer-floating);
 }
 
 .board {

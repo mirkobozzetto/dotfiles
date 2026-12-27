@@ -15,6 +15,11 @@ The sessions of a project as a row of tabs at the top of the window, as Herdr sh
   itself, not those of a session. They are its overview and never move, however far the sessions scroll. A board opens
   alone, across the main area, with the row still there. `mod+w` on it goes back to the last session and removes
   nothing. A new window never opens on a board.
+- Drag a tab to put it elsewhere in the row. The order is kept by project, on this device, and the keys follow it. The
+  main session and the boards don't move, and a new session comes last.
+- The sidebar shows the same logos before its sessions, a project's sessions in the tabs' order instead of the latest
+  first, and takes the same drag. Dragged onto another project a session stays: Pi moves one with Move to project…, which
+  first shows what the move changes. Dropped into a message, it is mentioned, as before.
 - When the tabs don't fit, the row scrolls sideways and keeps the shown tab in sight.
 - There is no row outside a project's sessions and boards, nor on a phone.
 
@@ -27,6 +32,7 @@ The sessions of a project as a row of tabs at the top of the window, as Herdr sh
 | Next session, round | `mod+shift+right`, `ctrl+space n` |
 | Previous session, round | `mod+shift+left`, `ctrl+space p` |
 | Go to session by number | `ctrl+space 1` to `ctrl+space 9` |
+| Move the shown tab right, left | `ctrl+space shift+right`, `ctrl+space shift+left` |
 | Next project, round | `mod+shift+down` |
 | Previous project, round | `mod+shift+up` |
 | The project's first board, and back to the session | `ctrl+space b` |
@@ -71,7 +77,7 @@ alone. Pi's own Start app setting picks an app, never a session, so it can't do 
 
 ## How it works
 
-`web.tsx` draws the row, `tab.tsx` one tab, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs, `arrive.tsx` opens a new
+`web.tsx` draws the row, `tab.tsx` one tab, `account.tsx` its logo, `reorder.tsx` its drag, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs, `arrive.tsx` opens a new
 window on the last session, `places.ts` says where the person is.
 
 `web.tsx` replaces `TitleBarView`, the title bar's look, with the built-in bar whose title is the row. A `TitleBarItem`
@@ -84,6 +90,12 @@ A tab reads its model from the session's agent thing (`useSessionAgent`), which 
 session's worker starts for it. The project's providers are one list, the open questions one read of the Inbox, both
 shared by all tabs. Pi's row facts say neither the model nor a question. The last logo of each tab is kept on the device,
 so the names don't move when the row loads. Pi's mark for a failure is its unread dot in red, so a failure takes an icon.
+
+The sidebar is Pi's, wrapped in place (`wrap.ts`) as Pi gives a replacement no way to draw the built-in one: it gets the
+same model with two answers changed. What is not shaped as in 1.12 leaves Pi's list as it is. All of it is in
+`sidebar.tsx`: delete the line `sidebar(host, self)` in `web.tsx` to have Pi's sidebar back.
+
+![A drag in the sidebar](docs/sidebar.png)
 
 A board's page is Coding's own page of a thing; its version bar is part of Pi's widget view, which has no option to hide
 it.

@@ -1,45 +1,33 @@
 // One tab: its model provider's logo, its session's name, what the session is doing, and on hover the model and account.
-//
-// The model comes from the session's agent thing, which the server serves from its own rows: holding it starts no
-// session's worker and opens no transcript. The models' names are read only while the tooltip is open.
+// The models' names are read only while the tooltip is open.
 
 import { Tooltip } from "@earendil-works/elanor-react";
-import {
-	type KindName,
-	nul,
-	obj,
-	sessionOf,
-	str,
-	type ThingListRow,
-	union,
-	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+import type { ThingListRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
 import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import { CompatibleKind } from "@earendil-works/pi-roam/v1/providers";
 import { messages as sessionsMessages } from "@earendil-works/pi-roam/v1/sessions";
-import { ErrorIcon, plugin, useLinks, useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
-import { ProviderMark, shownChoice, useSessionModels } from "@earendil-works/pi-roam/v1/web/providers";
+import { ErrorIcon, useLinks, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { shownChoice, useSessionModels } from "@earendil-works/pi-roam/v1/web/providers";
 import {
 	markOf,
 	type RowStatus,
 	reasonOf,
 	SessionMark,
 	useFailureWords,
-	useSessionAgent,
 } from "@earendil-works/pi-roam/v1/web/sessions";
 import { WorkingMark } from "@earendil-works/pi-roam/v1/web/transcript";
-import { memo, useEffect } from "react";
-import { ClaudeMark } from "./claude-mark.tsx";
+import { memo } from "react";
+import { AccountLogo, useAccount } from "./account.tsx";
 import { messages } from "./messages.ts";
 import styles from "./web.module.css";
 
 const HINT_DELAY_MS = 300;
-const ANTHROPIC = "pi.providers.anthropic";
 
 type TabProps = {
 	readonly session: WorkspaceId;
 	readonly name: string;
 	readonly shown: boolean;
+	/** Whether a drag may move it: every tab but the main one. */
+	readonly movable: boolean;
 	/** The session's row facts; `undefined` while they load. */
 	readonly status: RowStatus | undefined;
 	/** Whether its agent asked the person something still open. */
@@ -48,24 +36,18 @@ type TabProps = {
 	readonly providers: readonly ThingListRow[] | undefined;
 };
 
-/** Whose logo a tab drew last, on this device: drawn at once at the next load, so the names don't move when it answers. */
-const KeptAccount = plugin("mirko.session-tabs").pageSlot<{ readonly kind: KindName; readonly name: string } | null>(
-	"account",
-	{ initial: null, stored: { version: 1, schema: union([obj({ kind: str<KindName>(), name: str() }), nul()]) } },
-);
-
-export const SessionTab = memo(function SessionTab({ session, name, shown, status, asks, providers }: TabProps) {
+export const SessionTab = memo(function SessionTab({
+	session,
+	name,
+	shown,
+	movable,
+	status,
+	asks,
+	providers,
+}: TabProps) {
 	const { t } = useMessages(messages);
 	const links = useLinks();
-	const { loading, choice } = useModelInUse(session);
-	const [kept, setKept] = usePageSlot(KeptAccount, session);
-	const found = providers?.find(({ thing }) => thing === choice?.provider);
-	const settled = !loading && providers !== undefined;
-	const account = settled ? found : (kept ?? undefined);
-	const { kind, name: accountName } = found ?? {};
-	useEffect(() => {
-		if (settled) setKept(kind === undefined || accountName === undefined ? null : { kind, name: accountName });
-	}, [settled, kind, accountName, setKept]);
+	const { choice, account } = useAccount(session, providers);
 	return (
 		<Tooltip.Root>
 			<Tooltip.Trigger
@@ -75,14 +57,10 @@ export const SessionTab = memo(function SessionTab({ session, name, shown, statu
 						aria-current={shown ? "page" : undefined}
 						className={styles.tab}
 						data-session-tab={session}
+						draggable={movable}
 						href={links.href({ kind: "workspace", workspace: session })}
 					>
-						{/* A compatible endpoint has no logo: Pi's mark for it is a letter, which reads as part of the name. */}
-						{account === undefined || account.kind === CompatibleKind.name ? null : account.kind === ANTHROPIC ? (
-							<ClaudeMark name={account.name} />
-						) : (
-							<ProviderMark kind={account.kind} labelled name={account.name} size="var(--logo-size)" />
-						)}
+						<AccountLogo account={account} />
 						<span className={styles.name}>{name || t("unnamed")}</span>
 						<Marks asks={asks} status={status} />
 					</a>
@@ -105,17 +83,6 @@ export const SessionTab = memo(function SessionTab({ session, name, shown, statu
 		</Tooltip.Root>
 	);
 });
-
-const MODEL = ["main", "model", "settings"] as const;
-
-/** The model the session's main conversation runs on: its own choice, else the session's; none known: `undefined`. */
-function useModelInUse(session: WorkspaceId): { readonly loading: boolean; readonly choice: ModelChoice | undefined } {
-	const agent = useSessionAgent(sessionOf(session), MODEL);
-	if (agent.kind !== "ready") return { loading: agent.kind === "loading", choice: undefined };
-	const { main, model, settings } = agent.held.data;
-	const own = settings.rows.find(({ conversation }) => conversation === main)?.model;
-	return { loading: false, choice: own ?? model ?? undefined };
-}
 
 /**
  * What the session is doing, each state a shape of its own: at work (the sidebar's moving mark), a question open for the

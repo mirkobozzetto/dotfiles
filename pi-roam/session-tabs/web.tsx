@@ -6,7 +6,8 @@
 // Where an app shares the window's top row (a browser), the row is the chrome's region, so the app draws below it.
 // The boards come first and stay put: they are the project's overview.
 // Outside a project's sessions and boards, and on a phone, the bar is the built-in one.
-// `tab.tsx` draws a session's tab, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs,
+// `tab.tsx` draws a session's tab, `account.tsx` its logo, `reorder.tsx` drags it, `sidebar.tsx` does the same for the
+// sidebar, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs,
 // `arrive.tsx` opens a new window on the last session, `places.ts` says where the person is.
 
 import {
@@ -17,7 +18,6 @@ import {
 	Translations,
 	type WorkspaceId,
 } from "@earendil-works/pi-roam/v1";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
 import {
 	type Command,
 	Components,
@@ -30,18 +30,20 @@ import {
 	useHost,
 	useLinks,
 	useMessages,
-	useThings,
 	useWorkspace,
 	ViewColumn2Icon,
 } from "@earendil-works/pi-roam/v1/web";
 import { TitleBarView, type TitleBarViewProps, useTitleRowRegion } from "@earendil-works/pi-roam/v1/web/chrome";
 import { useEffect, useState } from "react";
+import { useProviders } from "./account.tsx";
 import { ArriveOnLastSession } from "./arrive.tsx";
 import { useAsking } from "./asks.ts";
 import { CloseKeys, closeCommands } from "./close.tsx";
 import { messages } from "./messages.ts";
-import { LastSession, type Places, usePlaces } from "./places.ts";
+import { isMain, LastSession, type Places, usePlaces } from "./places.ts";
 import { sessionTabsPlugin } from "./plugin.ts";
+import { useReorder } from "./reorder.tsx";
+import { sidebar } from "./sidebar.tsx";
 import { SessionTab } from "./tab.tsx";
 import styles from "./web.module.css";
 
@@ -69,6 +71,19 @@ const PreviousProject: Command = {
 	keys: ["mod+shift+up"],
 };
 
+/** The arrows with shift, as Pi moves a pane: no symbol, which another keyboard has elsewhere. */
+const MoveRight: Command = {
+	id: sessionTabsPlugin.id("move-right"),
+	title: messages.message("moveRight"),
+	keys: ["ctrl+space shift+right"],
+};
+
+const MoveLeft: Command = {
+	id: sessionTabsPlugin.id("move-left"),
+	title: messages.message("moveLeft"),
+	keys: ["ctrl+space shift+left"],
+};
+
 /** The project's first board and back: the overview has a key of its own, apart from the sessions'. */
 const ToggleBoard: Command = {
 	id: sessionTabsPlugin.id("board"),
@@ -85,19 +100,21 @@ const GoToSession: Command<number> = {
 	keys: Array.from({ length: 9 }, (_, at) => ({ key: `ctrl+space ${at + 1}`, args: at + 1 })),
 };
 
-export default defineFacet((_host, self) => {
+export default defineFacet((host, self) => {
 	self.contribute(Translations, messages.translations);
-	for (const each of [NextSession, PreviousSession, NextProject, PreviousProject, ToggleBoard]) command(self, each);
+	for (const each of [NextSession, PreviousSession, NextProject, PreviousProject, ToggleBoard, MoveLeft, MoveRight])
+		command(self, each);
 	command(self, GoToSession);
 	closeCommands(self);
 	pageHold(self, CloseKeys);
 	pageHold(self, ArriveOnLastSession);
 	self.contribute(Components, [componentOf(TitleBarView, BarWithTabs, { replaces: true })]);
+	sidebar(host, self);
 });
 
 /** The built-in bar, the tabs in its title's place while there are any (see the file's head). */
 function BarWithTabs(bar: TitleBarViewProps) {
-	const { projects, project, tabs, at, boards, board, returnTo } = usePlaces();
+	const { projects, project, tabs, at, boards, board, returnTo, movableWith, move } = usePlaces();
 	const host = useHost();
 	const links = useLinks();
 	const atProject = project === undefined ? -1 : projects.indexOf(project);
@@ -123,6 +140,12 @@ function BarWithTabs(bar: TitleBarViewProps) {
 	useCommand(NextProject, () => openProject(around(projects, atProject + 1)));
 	useCommand(PreviousProject, () => openProject(around(projects, Math.max(atProject, 0) - 1)));
 	useCommand(GoToSession, inRow ? (nth) => open(tabs[nth - 1]) : undefined);
+	// Among the sessions that move, never round: the main one stays first. Handled at an end too, as the arrows above.
+	const movable = (session && movableWith(session)) ?? [];
+	const before = session && movable[movable.indexOf(session) - 1];
+	const after = session && movable[movable.indexOf(session) + 1];
+	useCommand(MoveLeft, session && (() => before && move(session, "before", before)));
+	useCommand(MoveRight, session && (() => after && move(session, "after", after)));
 	const [firstBoard] = boards;
 	useCommand(
 		ToggleBoard,
@@ -138,7 +161,15 @@ function BarWithTabs(bar: TitleBarViewProps) {
 
 	const row =
 		projectId === undefined || !inRow || bar.form === "phone" ? undefined : (
-			<Tabs board={board} boards={boards} project={projectId} shown={session} tabs={tabs} />
+			<Tabs
+				board={board}
+				boards={boards}
+				move={move}
+				movableWith={movableWith}
+				project={projectId}
+				shown={session}
+				tabs={tabs}
+			/>
 		);
 	return <bar.BuiltIn {...bar} title={row ?? bar.title} />;
 }
@@ -153,8 +184,6 @@ function boardTarget(project: WorkspaceId, { thing }: ThingListRow): Target {
 }
 
 const CHILDREN = ["children"] as const;
-const MODEL_PROVIDERS = { kind: ModelProvider };
-const NO_PROVIDERS: readonly ThingListRow[] = [];
 
 /** The row: the project's boards, which never move, then one link per session, scrolling sideways, the shown one in sight. */
 function Tabs({
@@ -163,19 +192,22 @@ function Tabs({
 	shown,
 	boards,
 	board,
+	movableWith,
+	move,
 }: {
 	readonly project: WorkspaceId;
 	readonly tabs: readonly RolePlaceRow[];
 	readonly shown: WorkspaceId | undefined;
-} & Pick<Places, "boards" | "board">) {
+} & Pick<Places, "boards" | "board" | "movableWith" | "move">) {
 	const { t } = useMessages(messages);
 	const links = useLinks();
 	// The marks' facts: the project's children, the list the sidebar holds too.
 	const hold = useWorkspace(project, CHILDREN);
 	const children = hold.kind === "ready" ? hold.held.data.children.rows : [];
-	const listed = useThings(project, MODEL_PROVIDERS);
-	const providers = listed.kind === "loading" ? undefined : listed.kind === "ready" ? listed.rows : NO_PROVIDERS;
+	const providers = useProviders(project);
 	const asking = useAsking();
+	const [sessions, setSessions] = useState<HTMLElement | null>(null);
+	const line = useReorder(sessions, "x", tabAt, { movableWith, move });
 	const [row, setRow] = useState<HTMLElement | null>(null);
 	useTitleRowRegion(row);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: another tab shown is what scrolls the row.
@@ -203,13 +235,15 @@ function Tabs({
 					))}
 				</div>
 			)}
-			<div className={styles.sessions}>
-				{tabs.map(({ workspace, name }) => {
+			<div className={styles.sessions} ref={setSessions}>
+				{tabs.map((session) => {
+					const { workspace, name } = session;
 					const presence = children.find((child) => child.workspace === workspace)?.presence;
 					return (
 						<SessionTab
 							asks={asking.has(workspace)}
 							key={workspace}
+							movable={!isMain(session)}
 							name={name}
 							providers={providers}
 							session={workspace}
@@ -218,7 +252,14 @@ function Tabs({
 						/>
 					);
 				})}
+				{line}
 			</div>
 		</nav>
 	);
+}
+
+function tabAt(target: Element) {
+	const tab = target.closest<HTMLElement>("[data-session-tab]");
+	const session = tab?.dataset.sessionTab as WorkspaceId | undefined;
+	return tab && session ? { session, box: tab } : undefined;
 }
