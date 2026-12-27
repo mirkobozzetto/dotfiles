@@ -8,7 +8,8 @@
 // Outside a project's sessions and boards, and on a phone, the bar is the built-in one.
 // `tab.tsx` draws a session's tab, `account.tsx` its logo, `reorder.tsx` drags it, `sidebar.tsx` does the same for the
 // sidebar, `asks.ts` says who waits for an answer, `close.tsx` closes and reopens tabs,
-// `arrive.tsx` opens a new window on the last session, `places.ts` says where the person is.
+// `full.tsx` shows the conversation alone, `arrive.tsx` opens a new window on the last session, `places.ts` says where
+// the person is.
 
 import {
 	defineFacet,
@@ -39,6 +40,7 @@ import { useProviders } from "./account.tsx";
 import { ArriveOnLastSession } from "./arrive.tsx";
 import { useAsking } from "./asks.ts";
 import { CloseKeys, closeCommands } from "./close.tsx";
+import { fullView } from "./full.tsx";
 import { messages } from "./messages.ts";
 import { isMain, LastSession, type Places, usePlaces } from "./places.ts";
 import { sessionTabsPlugin } from "./plugin.ts";
@@ -106,6 +108,7 @@ export default defineFacet((host, self) => {
 		command(self, each);
 	command(self, GoToSession);
 	closeCommands(self);
+	fullView(self);
 	pageHold(self, CloseKeys);
 	pageHold(self, ArriveOnLastSession);
 	self.contribute(Components, [componentOf(TitleBarView, BarWithTabs, { replaces: true })]);

@@ -167,3 +167,36 @@
 		outline-offset: calc(-1 * var(--semantic-dimension-border-width-default));
 	}
 }
+
+/* Full view (full.tsx), a class of the page's root. Out of sight, not taken out: the sidebar and the panes keep their
+   scroll, a terminal and a widget's frame go on. By Pi's own marks: one it renames leaves its part as it was. */
+.full [data-coding-app] {
+	position: relative;
+}
+
+.full [data-coding-sidebar] {
+	inset-block: 0;
+	position: absolute;
+	visibility: hidden;
+}
+
+.full [data-coding-splitter] {
+	display: none;
+}
+
+.full [data-coding-area] > [data-pane-layout] {
+	visibility: hidden;
+}
+
+/* The chat's group over the whole area, below the row a browser shares with the title bar. */
+.full [data-coding-area] > [data-pane-layout] [data-pane-group]:has(> [data-pane="transcript"]) {
+	background: var(--semantic-color-background-canvas);
+	inset: var(--title-row-block-size, 0px) 0 0;
+	position: absolute;
+	visibility: visible;
+	z-index: 1;
+}
+
+.full [data-pane-group]:has(> [data-pane="transcript"]) > [data-pane-tabs] {
+	display: none;
+}
