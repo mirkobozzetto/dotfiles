@@ -1,6 +1,6 @@
 # Skills left out of Pi Roam: used fewer than 3 times in Claude Code
 # over the 90 days before 27/12/2026. Delete a line to bring one back,
-# then run sync-skills.py.
+# then run ~/code/pi-roam-setup/setup/sync-skills.py.
 annexe-devis
 apex
 app-release

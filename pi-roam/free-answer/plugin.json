@@ -1,9 +1,0 @@
-{
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "mirko.free-answer",
-	"version": "0.1.0",
-	"title": "Free answer",
-	"description": "Adds a field for your own words under the choices of a question an agent asks.",
-	"icon": "edit",
-	"requires": ["pi.things"]
-}

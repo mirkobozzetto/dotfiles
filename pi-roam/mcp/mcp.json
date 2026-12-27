@@ -3,13 +3,13 @@
     "exa": {
       "command": "/Users/mirkobozzetto/.local/bin/node",
       "args": [
-        "/Users/mirkobozzetto/dotfiles/pi-roam/mcp/exa.mjs"
+        "/Users/mirkobozzetto/code/pi-roam-setup/setup/mcp/exa.mjs"
       ]
     },
     "fff": {
       "command": "/Users/mirkobozzetto/.local/bin/node",
       "args": [
-        "/Users/mirkobozzetto/dotfiles/pi-roam/mcp/from-claude.mjs",
+        "/Users/mirkobozzetto/code/pi-roam-setup/setup/mcp/from-claude.mjs",
         "fff",
         "--git-only"
       ]
@@ -17,14 +17,14 @@
     "firecrawl-mcp": {
       "command": "/Users/mirkobozzetto/.local/bin/node",
       "args": [
-        "/Users/mirkobozzetto/dotfiles/pi-roam/mcp/from-claude.mjs",
+        "/Users/mirkobozzetto/code/pi-roam-setup/setup/mcp/from-claude.mjs",
         "firecrawl-mcp"
       ]
     },
     "gemini-design-mcp": {
       "command": "/Users/mirkobozzetto/.local/bin/node",
       "args": [
-        "/Users/mirkobozzetto/dotfiles/pi-roam/mcp/from-claude.mjs",
+        "/Users/mirkobozzetto/code/pi-roam-setup/setup/mcp/from-claude.mjs",
         "gemini-design-mcp"
       ]
     }

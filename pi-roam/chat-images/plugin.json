@@ -1,9 +1,0 @@
-{
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "mirko.chat-images",
-	"version": "0.1.1",
-	"title": "Chat images",
-	"description": "Shows the pictures attached to a message as thumbnails, in the conversation and in the message being written, in place of their file chip.",
-	"icon": "image",
-	"requires": ["pi.files", "pi.mentions", "pi.transcript"]
-}
