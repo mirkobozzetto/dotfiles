@@ -21,7 +21,10 @@
 	"pi.layout.focus-up": { "add": ["ctrl+space k"] },
 	"pi.layout.focus-right": { "add": ["ctrl+space l"] },
 	"pi.layout.split-right": { "add": ["ctrl+space v"] },
-	"pi.layout.split-down": { "add": ["ctrl+space -"] },
+	"pi.layout.split-down": { "add": ["ctrl+space [Equal]"] },
 	"pi.layout.zoom": { "add": ["ctrl+space z"] },
-	"pi.layout.close": { "add": ["ctrl+space x"] }
+	"pi.layout.close": { "add": ["ctrl+space x"] },
+	// Pi reads + and - at their place on a US keyboard. Belgian layout: = and + share the Slash key, - is on the Equal key.
+	"pi.chrome.text-bigger": { "remove": ["mod+=", "mod+shift+="], "add": ["mod+[Slash]", "mod+shift+[Slash]", "mod+[NumpadAdd]"] },
+	"pi.chrome.text-smaller": { "add": ["mod+[Equal]", "mod+shift+[Equal]"] }
 }
