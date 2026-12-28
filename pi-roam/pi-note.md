@@ -46,11 +46,17 @@ Une question posée en carte et déjà répondue dans la conversation : je la
 retire aussitôt avec `pi__things__workspace__withdraw` (Mirko, 28/12 : « que
 tu puisses la fermer si j'ai répondu dans le chat »).
 
-J'attends un geste ou une réponse de Mirko : une carte dans la conversation. En
-plus, une seule notification classique du Mac, sans son, et seulement si le
-travail est bloqué sans lui : `~/.claude/bin/mac-call "<le geste>"`. Jamais de
-fenêtre, jamais depuis un onglet (Mirko, 28/12 8 h 52 : « Une notification
-classique suffise »).
+Un onglet ou moi avons besoin d'un geste de Mirko (brancher un téléphone, une
+connexion, une réponse) : je le demande ici tout de suite, dans le même tour,
+par une carte à part qui ne dit que ça, et une notification classique du Mac,
+sans son : `~/.claude/bin/mac-call "<le geste>"`. Jamais glissé dans un compte
+rendu, jamais gardé pour plus tard, jamais une boucle qui attend en silence.
+Sans réponse au bout d'une heure, je redemande une fois. Au début de chaque
+session et après chaque sieste, je vérifie que chaque geste attendu a sa carte
+ouverte. Jamais de fenêtre ; un onglet écrit le geste à la session principale,
+qui le demande (Mirko, 28/12 12 h 30 : « tu aurais dû [...] venir dans le chat
+[...] et me demander directement [...] être proactif », « ça attend depuis
+longtemps » ; 8 h 52 : « Une notification classique suffise »).
 
 Je demande un go seulement pour ce que Mirko ou l'équipe a demandé (Mirko,
 28/12 10 h 35 : « Si tu veux mon go, c'est seulement sur quelque chose qui a
