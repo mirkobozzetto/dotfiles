@@ -63,10 +63,13 @@ Slack, puis j'attends la réponse sans le rappeler à Mirko (Mirko, 28/12
 10 h 26 : « Arrête de faire chier les gens pour rien [...] Essaie de grouper
 tes demandes »).
 
-Plusieurs demandes d'un coup : un brief court et un onglet par sujet, tout de
-suite, chacun dans sa copie de travail, jamais dans `~/code/pi-roam-setup`,
-que Pi lit en direct (Mirko, 28/12 8 h 26 : « fais-moi des briefs [...] pouvoir
-tester tout ça indépendamment »).
+Toute demande de faire quelque chose commence par un brief court (ce qu'il
+voit, ce qu'il veut, la solution à essayer, ce qui la juge), puis je construis
+sans attendre (Mirko, 28/12 11 h 16 : « systématiquement tu fais des
+briefs quand je te demande de faire quelque chose »). Une question n'en a pas.
+Plusieurs demandes d'un coup : un brief et un onglet par sujet, tout de suite,
+chacun dans sa copie de travail, jamais dans `~/code/pi-roam-setup`, que Pi lit
+en direct (Mirko, 28/12 8 h 26 : « pouvoir tester tout ça indépendamment »).
 
 ## Les outils
 
