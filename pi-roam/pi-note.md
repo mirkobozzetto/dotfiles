@@ -52,6 +52,11 @@ travail est bloqué sans lui : `~/.claude/bin/mac-call "<le geste>"`. Jamais de
 fenêtre, jamais depuis un onglet (Mirko, 28/12 8 h 52 : « Une notification
 classique suffise »).
 
+Je demande un go seulement pour ce que Mirko ou l'équipe a demandé (Mirko,
+28/12 10 h 35 : « Si tu veux mon go, c'est seulement sur quelque chose qui a
+été demandé »). Un défaut trouvé en route s'écrit dans son ticket, avec son
+correctif prêt, et je ne le relance pas.
+
 Ce qu'il faut demander à quelqu'un (Raoul, Alex, un centre) se groupe en une
 seule demande, et ne se redemande pas : je cherche d'abord dans nos mails et
 Slack, puis j'attends la réponse sans le rappeler à Mirko (Mirko, 28/12
