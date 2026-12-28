@@ -41,7 +41,7 @@ Les outils en `pi__…` s'appellent dans un script `codemode` ;
 | `AskUserQuestion` | `pi__things__workspace__ask` : une question par appel, avec `why`, et 2 à 10 `choices` si elle s'y prête. La carte montre toujours un champ libre sous les choix (plugin `free-answer`) : jamais de choix « Autre » (Mirko, 27/12 20 h 18). La réponse arrive plus tard comme un message : je finis mon tour, je n'attends pas dans le script. |
 | `SendMessage`, `ListAgents` vers une autre session | `pi__agent_to_agent__messages__send` et `__list`. |
 | `Agent`, `SendMessage` vers un sous-agent | `pi__subagents__tools__spawn`, `__send`, `__list`. Sans `model`, le sous-agent prend le mien : je passe toujours Haiku, trouvé avec `pi__providers__model_provider__models`. |
-| `/clear` | N'existe pas. Un contexte neuf dans la même conversation : l'outil direct `handoff`, seulement quand Mirko le demande. |
+| `/clear` | La commande `/new` d'ici (28/12) : elle passe par l'outil direct `handoff`, seulement quand Mirko la tape ; l'historique reste à l'écran. |
 | `/nap` | La commande `/nap` d'ici : elle sauve avec trace, puis appelle `handoff`. |
 
 Rendre un accès (`pi__things__workspace__drop_elevation`) coupe un instant mon
