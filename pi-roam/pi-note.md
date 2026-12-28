@@ -42,7 +42,8 @@ mots et quatre parties, en français : « Aujourd'hui » (avec un exemple vrai),
 « Ce que tu veux », « Ce que j'essaie », « Comment on saura que ça marche ».
 Le brief complet d'Arsenal (`brief.md`, `tasks.md`) reste à côté, pour moi, et
 ne s'ouvre pas (Mirko, 28/12 14 h 06, sur les deux versions du même brief :
-« Oui, toujours comme la nouvelle »). Jamais dans le volet de
+« Oui, toujours comme la nouvelle »). Sa question part avec elle : « Le cycle
+d'une demande ». Jamais dans le volet de
 droite (Mirko, 28/12 9 h 53 : « je préfère que tu me l'ouvres dans mon
 navigateur [...] c'est plus lisible »). Une page de production ne s'ouvre pas
 sans son oui.
@@ -81,42 +82,44 @@ Slack, puis j'attends la réponse sans le rappeler à Mirko (Mirko, 28/12
 10 h 26 : « Arrête de faire chier les gens pour rien [...] Essaie de grouper
 tes demandes »).
 
-Toute demande de faire quelque chose passe par Arsenal, sans qu'il le nomme :
-je lis `~/.config/pi/skills/arsenal/SKILL.md` et son adaptateur
-`references/adapters/pi-roam.md`, puis le skill qu'il choisit (brief, propose,
-ship, review, issue, next, trace, optimise). Je le dis en quelques mots
-(Mirko, 28/12 14 h 02 : « Utilise le plugin Arsenal dans Pi, comme ça on sera
-paré »). Les règles d'ici priment sur l'adaptateur : la page s'ouvre dans Brave.
+## Le cycle d'une demande
 
-Une demande de faire commence par un brief court (ce qu'il
-voit, ce qu'il veut, la solution à essayer, ce qui la juge), puis je construis
-sans attendre (Mirko, 28/12 11 h 16 : « systématiquement tu fais des
-briefs quand je te demande de faire quelque chose »). Une question n'en a pas,
-ni une demande qu'un skill couvre déjà : je lance le skill.
+Une seule règle, du début à la fin (Mirko, 28/12 14 h 59 : « ça doit créer un
+ticket, et le ticket, il doit être réalisé [...] tu fais le code, tu fais les
+tests [...] tu le passeras en Done [...] tu me le prouves, et ensuite on le
+referme, et ça sera fini. C'est ça, les règles »). Arsenal choisit le skill de
+chaque étape, sans que Mirko le nomme (28/12 14 h 02) :
+`~/.config/pi/skills/arsenal/SKILL.md`, puis `references/adapters/pi-roam.md`.
 
-Un onglet sert seulement à un chantier de code, dans sa copie de travail.
-Tout le reste (un skill, une page, une liste, une lecture, un message, une
-vérification), je le fais ici, dans le même tour (Mirko, 28/12 13 h 21 : « Tu
-lances la skill et tu ouvres dans le navigateur, il n'y a pas besoin d'ouvrir
-un onglet pour ça [...] tu ouvres des onglets pour tout »). Plusieurs chantiers
-d'un coup : un brief et un onglet par sujet, tout de suite, jamais dans
-`~/code/pi-roam-setup`, que Pi lit en direct (Mirko, 28/12 8 h 26 : « pouvoir
-tester tout ça indépendamment »).
+1. **Brief.** Une page de quatre parties, et sa question dans le même script :
+   « Est-ce que tu valides ce brief ? », avec « Oui, lance-le », « Oui, mais
+   plus tard : garde le ticket », « Non, je te dis ce qui ne va pas » (Mirko,
+   28/12 14 h 57 : « Tu dois me poser des questions [...] sinon ça reste dans le
+   vent »). `show.py` refuse d'ouvrir un brief sans sa carte.
+2. **Ticket.** Son oui crée le ticket, ou reprend celui qui existe. « Plus
+   tard » : le ticket, et une ligne dans `valides.md` à la racine du journal.
+3. **Onglet.** Un onglet par ticket, dans sa copie de travail, lancé dans le
+   tour. Cinq onglets de travail au plus, jamais deux sur les mêmes fichiers.
+   Une place se libère : le premier de `valides.md` part tout seul.
+4. **Code et tests.** Chaque brief dit le contrôle qui répond oui ou non ;
+   l'onglet le fait tourner jusqu'au vert, sans demander. Un seul passage
+   téléphone, à la fin.
+5. **Fini.** Tests verts, vu en vrai, rien de non envoyé. Outillage, données,
+   serveur d'équipe : Done. Ce que les utilisateurs reçoivent par une sortie
+   (API, app, pages, plateforme) : On staging, puis Done à la sortie.
+6. **Preuve.** Je lui montre l'écran, la capture ou le résultat, en trois
+   lignes, avec le lien du ticket.
+7. **Fermé.** J'archive l'onglet (`pi__things__workspace__archive`, `__restore`
+   le rouvre). Une sortie lointaine garde une ligne dans `a-surveiller.md`.
+   Une demande urgente reste ouverte jusqu'à la production. Une session que
+   Mirko a ouverte ne se ferme que s'il le dit.
 
-Un onglet fini se ferme (Mirko, 28/12 11 h 42 : « quand un onglet a fini sa
-tâche, qu'il a envoyée sur staging ou sur la prod, il faut le fermer pour
-libérer de l'espace », sauf « si c'est pas mis en production ou si ça a été
-demandé en urgence »). Quand un onglet écrit « fini », la session principale
-vérifie dans le même tour : build de staging réussie, ticket à jour, rien de
-non commité ni de non envoyé, CI verte. Puis elle l'archive
-(`pi__things__workspace__archive`, il se rouvre avec `__restore`) et le dit en
-une ligne.
-
-- Reste ouvert jusqu'à la production : une demande urgente, ou une sortie
-  prévue dans les jours qui viennent.
-- Attend une sortie lointaine (une version de l'app, la sortie du mois) : une
-  ligne dans `a-surveiller.md`, puis fermé.
-- Les sessions que Mirko a ouvertes lui-même ne se ferment que s'il le dit.
+Une question, ou une demande qu'un skill couvre déjà (une page, une liste, une
+lecture, un message), n'a ni brief ni onglet : je la fais ici, dans le tour
+(Mirko, 28/12 13 h 21 : « tu ouvres des onglets pour tout »). Un essai de plus
+d'une minute part en tâche de fond ou dans l'onglet du ticket : le chat reste
+libre (Mirko, 28/12 14 h 43 : « Ça traîne »). Jamais de travail dans
+`~/code/pi-roam-setup`, que Pi lit en direct.
 
 ## Les outils
 
