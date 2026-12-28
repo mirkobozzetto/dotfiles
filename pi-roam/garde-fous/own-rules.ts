@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { matching, parseRule } from "./rules.ts";
+import { commandForms } from "./shell.ts";
 import type { ClaudeCall } from "./translate.ts";
 
 export const FILE_NAME = "garde-fous.json";
@@ -135,15 +136,30 @@ export function foldersOf(call: ClaudeCall, { cwd, home }: { readonly cwd: strin
 	return [...folders];
 }
 
+const NAME = FILE_NAME.replace(".", "\\.");
+const INTO = new RegExp(`>\\s*['"]?[^\\s'"<>]*${NAME}`);
+const WRITER = /^(tee|mv|cp|rm|ln|trash|truncate|sed\s(.*\s)?-i)/;
+const PROGRAM = /^(python3?|node|perl|ruby|bun)\s/;
+
+/** Whether a command of `line` writes to a rules file. Its name inside a sentence, as in a commit message, is text. */
+function writesRules(line: string): boolean {
+	if (!line.includes(FILE_NAME)) return false;
+	const [, ...forms] = commandForms(line);
+	// Alone on its line, a command is the whole line: the set holds it once.
+	return (forms.length === 0 ? [line.trim()] : [line.trim(), ...forms]).some((form) => {
+		// A program's own text, `-c '…'` or a heredoc, may write anything.
+		if (PROGRAM.test(form) && !/^node\s\S*garde-fous\/check\.ts\s/.test(form))
+			return form.includes(FILE_NAME) || line.includes("<<");
+		const bare = form.replace(/"[^"]*\s[^"]*"|'[^']*\s[^']*'/g, "''");
+		return INTO.test(bare) || (WRITER.test(bare) && bare.includes(FILE_NAME));
+	});
+}
+
 /** Why a person must agree: `call` changes a rules file in a way that may take a rule away. Adding one asks nothing. */
 function loosens(call: ClaudeCall, place: { readonly cwd: string }): string | undefined {
 	const { file_path: file, command, content, edits } = call.tool_input;
-	if (typeof command === "string") {
-		const writes = /(^|[^<>0-9&])>|\b(tee|mv|cp|rm|ln|trash|truncate|python3?|node|perl|ruby|sed\s+(-\S+\s+)*-i)\b/;
-		return command.includes(FILE_NAME) && writes.test(command)
-			? `Cette commande peut changer les règles des garde-fous (${FILE_NAME}).`
-			: undefined;
-	}
+	if (typeof command === "string")
+		return writesRules(command) ? `Cette commande peut changer les règles des garde-fous (${FILE_NAME}).` : undefined;
 	if (typeof file !== "string" || basename(file) !== FILE_NAME || call.tool_name === "Read") return undefined;
 	const path = resolve(place.cwd, file);
 	if (!existsSync(path)) return undefined;

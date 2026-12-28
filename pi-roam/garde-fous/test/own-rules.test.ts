@@ -105,10 +105,27 @@ it("adds a rule without a question, asks before taking one away or changing it",
 	assert.equal(await write({ deny: [{ ...one, in: "api" }] }), "ask");
 	const edit = { path, edits: [{ oldText: "echo yota*", newText: "echo yo*" }] };
 	assert.equal((await ask("edit", edit)).kind, "ask");
-	assert.equal(await bash("trash .pi/garde-fous.json"), "ask");
-	assert.equal(await bash("echo '{}' > .pi/garde-fous.json"), "ask");
-	assert.equal(await bash("cat .pi/garde-fous.json 2>&1"), "pass");
 });
+
+for (const command of [
+	"trash .pi/garde-fous.json",
+	"echo '{}' > .pi/garde-fous.json",
+	"echo '{}' >> \"$HOME/x/garde-fous.json\"",
+	"cd .pi && sed -i '' 's/deny/ask/' garde-fous.json",
+	"cat new | tee garde-fous.json",
+	"python3 -c \"open('garde-fous.json', 'w')\"",
+	"python3 - <<'E'\nopen('garde-fous.json', 'w')\nE",
+])
+	it(`asks before a command that writes the rules: ${command}`, async () => assert.equal(await bash(command), "ask"));
+
+for (const command of [
+	"cat .pi/garde-fous.json 2>&1",
+	"git add -f .pi/garde-fous.json && git commit -m 'rules' -- .pi/garde-fous.json",
+	"cd ~; echo \"- $(date +'%H h %M') · rules in .pi/garde-fous.json, tried.\" >> log.md; git commit -m 'log' -- log.md",
+	"rm -f a.txt; echo 'see garde-fous.json'",
+	"node ~/pi/garde-fous/check.ts . --try 'cat garde-fous.json'",
+])
+	it(`takes the rules file's name as text: ${command}`, async () => assert.equal(await bash(command), "pass"));
 
 it("never lets a project undo Claude Code's list", async () => {
 	local({ ask: [rule("Bash(sudo *)")] });
