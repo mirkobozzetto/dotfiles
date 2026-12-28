@@ -70,7 +70,7 @@ node check.ts ~/code/project --try "git push --force" # what the lists say of a 
 - On another machine the scripts see the command's text, not the files it names.
 - A shell command that changes a rules file is caught by the file's name: a program that builds the name gets through.
 - `rm-var-deny` runs on each command. In Claude Code it runs only once the "dangerous rm" dialog opens.
-- The draft lock behind `merge-gate-guard` looks for Mirko's yes in Claude Code's transcripts: a yes given in Pi is not found there, and the merge is refused.
+- The draft lock behind `merge-gate-guard` looks for Mirko's yes in Claude Code's transcripts. In Pi, when that yes is all that is missing, a merge run alone with `--match-head-commit <full commit>` becomes a card, and his Yes runs that one merge (Mirko, 28/12 12 h 57: « adapte le verrou »). A release that carries such a PR is still refused: the lock finds no record for it.
 - The other hooks of Claude Code (`browser-open-guard`, `ticket-gate`, `device-lock`, `scope-lock`, `french-accents-guard`, ...) are not run.
 
 ## Turn it on and off

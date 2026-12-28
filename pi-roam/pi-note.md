@@ -126,6 +126,17 @@ while (Date.now() < end) {
   globalement et ou localement en fonction des besoins et projets »). Voir,
   ajouter ou retirer une règle : skill garde-fous. Un refus se suit, il ne se
   contourne pas.
+- Un ordre de Mirko se fait du premier coup : je prépare moi-même les
+  laissez-passer prévus par les garde-fous, sans le renvoyer sur GitHub, et un
+  garde-fou qui bloque son ordre à tort se corrige (Mirko, 28/12 12 h 59 :
+  « quand je te demande de faire un truc, c'est qu'il faut les changer »).
+  Une fusion : le laissez-passer (`~/.claude/.pr-merge-once`) dans un appel à
+  part, puis, dans un seul appel, `cd <copie de travail, chemin entier>`,
+  `source ~/code/hop/shell/hop.sh && _hop_github gratiago`, et la fusion par
+  son seul numéro, sans `-R`, avec `--match-head-commit <commit entier>`. Un
+  écran : la carte du garde-fou est la seule question, je n'en pose pas une
+  autre avant. Une build testeurs : `~/.claude/.red-merge-once` avec « ordre de
+  Mirko <heure> », même compte.
 - Les autres hooks de Claude Code (accents, date des règles, téléphone,
   tickets…) ne tournent pas ici : je les applique moi-même.
 - Pas d'onglet « cmd » Herdr ni de réécriture `rtk` : mes commandes passent

@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync 
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { after, before, it } from "node:test";
-import { askGuard, GUARDS, type Guard, readAnswer } from "../guards.ts";
+import { askAboutScreens, askGuard, GUARDS, type Guard, readAnswer } from "../guards.ts";
 import { judge, type Verdict } from "../judge.ts";
 import { translate } from "../translate.ts";
 import { type TestHome, testHome } from "./home.ts";
@@ -198,4 +198,18 @@ it("stops with the call", async () => {
 
 it("finds every script where it says it is", () => {
 	for (const { name, run } of GUARDS) assert.ok(existsSync(join(homedir(), run[1])), name);
+});
+
+it("asks about a screen when Mirko's yes is all that is missing, for one merge of one commit", () => {
+	const lock = (why: string) =>
+		({ kind: "deny", why: `Fusion refusée : la PR 7 de gratiago-app change un écran (a.tsx, b.json et 3 autres) et ${why}. Montre à Mirko le nouvel écran.` }) as const;
+	const merge = `gh pr merge 7 -R Gratiago/gratiago-app --merge --match-head-commit ${"0123456789".repeat(4)}`;
+	const none = lock("aucun oui de Mirko n'est enregistré");
+	const asked = askAboutScreens(none, merge);
+	assert.equal(asked.kind, "ask");
+	assert.match(asked.kind === "ask" ? asked.why : "", /^La PR 7 de gratiago-app change un écran .* Ces écrans te vont \?/);
+	for (const command of ["gh pr merge 7 --merge", `${merge} && gh pr merge 8`, `${merge}; gh api -X PUT repos/a/b/pulls/8/merge`, merge.slice(0, -1)])
+		assert.equal(askAboutScreens(none, command).kind, "deny");
+	const others = [lock("a.tsx a changé depuis son oui"), lock("la PR 6 qu'elle contient n'a pas de oui enregistré"), { kind: "deny", why: "GATE: FAIL" }, { kind: "pass" }] as const;
+	for (const other of others) assert.deepEqual(askAboutScreens(other, merge), other);
 });

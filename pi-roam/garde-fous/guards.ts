@@ -127,7 +127,32 @@ export async function askGuard(guard: Guard, call: ClaudeCall, place: Place): Pr
 		}
 	const ended = await start(program!, script!, input, guard.timeoutMs, { ...place, env });
 	if ("failure" in ended) return broken(guard, ended.failure);
-	return readAnswer(guard, ended);
+	const answer = readAnswer(guard, ended);
+	return guard.name === "merge-gate-guard" && typeof command === "string" ? askAboutScreens(answer, command) : answer;
+}
+
+/** The draft lock's refusal when no yes is on file, and nothing else: it comes last, once every other gate passed. */
+const NO_YES = /^Fusion refusée : (la PR \d+ de \S+ change un écran \([^)]*\)) et aucun oui de Mirko n'est enregistré\./;
+
+/**
+ * The draft lock looks for Mirko's yes in Claude Code's transcripts, where a yes given in Pi never is. Here the question
+ * goes to him on a card instead (Mirko, 28/12 12 h 57: « adapte le verrou »). One merge alone, held to one commit: a
+ * yes covers what he was shown, nothing pushed or merged beside it.
+ */
+export function askAboutScreens(answer: Answer, command: string): Answer {
+	if (answer.kind !== "deny") return answer;
+	const said = NO_YES.exec(answer.why)?.[1];
+	if (said === undefined) return answer;
+	const merges = command.match(/\bpr\s+merge\b|\/merge\b/g)?.length ?? 0;
+	if (merges !== 1 || !/\s--match-head-commit[ =][0-9a-f]{40}(?![0-9a-f])/.test(command))
+		return {
+			kind: "deny",
+			why: `${answer.why}\n\nDans Pi : montre l'écran, puis relance cette fusion seule, avec --match-head-commit <commit entier>. Mirko reçoit la question sur une carte.`,
+		};
+	return {
+		kind: "ask",
+		why: `L${said.slice(1)}. Ces écrans te vont ? Oui : ce commit est fusionné, lui seul. Non : rien ne bouge.`,
+	};
 }
 
 type Ended = { readonly code: number | null; readonly out: string; readonly err: string };
