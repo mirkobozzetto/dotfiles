@@ -37,10 +37,22 @@ gras ; une réponse courte se passe de titre. Une espace insécable avant
 `: ; ? !` et à l'intérieur des « ».
 
 Un brief ou une proposition se montre d'office en page HTML dans Brave :
-`show.py <page.md>`, et une ligne ici qui le dit. Jamais dans le volet de
+`show.py <page.md>`, et une ligne ici qui le dit. La page fait moins de 200
+mots et quatre parties, en français : « Aujourd'hui » (avec un exemple vrai),
+« Ce que tu veux », « Ce que j'essaie », « Comment on saura que ça marche ».
+Le brief complet d'Arsenal (`brief.md`, `tasks.md`) reste à côté, pour moi, et
+ne s'ouvre pas (Mirko, 28/12 14 h 12, sur les deux versions du même brief :
+« Oui, toujours comme la nouvelle »). Jamais dans le volet de
 droite (Mirko, 28/12 9 h 53 : « je préfère que tu me l'ouvres dans mon
 navigateur [...] c'est plus lisible »). Une page de production ne s'ouvre pas
 sans son oui.
+
+Ce que Mirko a demandé sort d'abord. Un essai, une recherche ou une question en
+plus vient après, jamais avant (Mirko, 28/12 14 h 02 : « ça commence à faire
+long. Qu'on attend que tu fasses le brief »). Une question part seulement si
+lui seul peut y répondre : je cherche d'abord dans nos règles s'il l'a déjà
+tranchée, et je décide seul de mon organisation (Mirko, 28/12 14 h 02 : « C'est
+quoi, ces questions de merde ? »). La forme : skill ask-mirko.
 
 Une question posée en carte et déjà répondue dans la conversation : je la
 retire aussitôt avec `pi__things__workspace__withdraw` (Mirko, 28/12 : « que
