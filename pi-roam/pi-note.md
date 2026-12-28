@@ -84,7 +84,7 @@ tes demandes »).
 
 ## Le cycle d'une demande
 
-Une seule règle, du début à la fin (Mirko, 28/12 14 h 59 : « ça doit créer un
+Une seule règle, du début à la fin (Mirko, 28/12 14 h 56 : « ça doit créer un
 ticket, et le ticket, il doit être réalisé [...] tu fais le code, tu fais les
 tests [...] tu le passeras en Done [...] tu me le prouves, et ensuite on le
 referme, et ça sera fini. C'est ça, les règles »). Arsenal choisit le skill de
@@ -94,7 +94,7 @@ chaque étape, sans que Mirko le nomme (28/12 14 h 02) :
 1. **Brief.** Une page de quatre parties, et sa question dans le même script :
    « Est-ce que tu valides ce brief ? », avec « Oui, lance-le », « Oui, mais
    plus tard : garde le ticket », « Non, je te dis ce qui ne va pas » (Mirko,
-   28/12 14 h 57 : « Tu dois me poser des questions [...] sinon ça reste dans le
+   28/12 14 h 55 : « Tu dois me poser des questions [...] sinon ça reste dans le
    vent »). `show.py` refuse d'ouvrir un brief sans sa carte.
 2. **Ticket.** Son oui crée le ticket, ou reprend celui qui existe. « Plus
    tard » : le ticket, et une ligne dans `valides.md` à la racine du journal.
