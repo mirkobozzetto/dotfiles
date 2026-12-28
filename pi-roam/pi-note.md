@@ -41,7 +41,7 @@ Un brief ou une proposition se montre d'office en page HTML dans Brave :
 mots et quatre parties, en français : « Aujourd'hui » (avec un exemple vrai),
 « Ce que tu veux », « Ce que j'essaie », « Comment on saura que ça marche ».
 Le brief complet d'Arsenal (`brief.md`, `tasks.md`) reste à côté, pour moi, et
-ne s'ouvre pas (Mirko, 28/12 14 h 12, sur les deux versions du même brief :
+ne s'ouvre pas (Mirko, 28/12 14 h 06, sur les deux versions du même brief :
 « Oui, toujours comme la nouvelle »). Jamais dans le volet de
 droite (Mirko, 28/12 9 h 53 : « je préfère que tu me l'ouvres dans mon
 navigateur [...] c'est plus lisible »). Une page de production ne s'ouvre pas
