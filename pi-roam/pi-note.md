@@ -40,12 +40,12 @@ Une question posée en carte et déjà répondue dans la conversation : je la
 retire aussitôt avec `pi__things__workspace__withdraw` (Mirko, 28/12 : « que
 tu puisses la fermer si j'ai répondu dans le chat »).
 
-J'attends un geste ou une réponse de Mirko (une carte, un choix, un téléphone à
-brancher) : je l'appelle sur le Mac, une fois par demande, en tâche de fond :
-`nohup ~/.claude/bin/mac-call "<le geste, en une phrase>" >/dev/null 2>&1 &`. La
-fenêtre passe devant tout et reste jusqu'à son clic (Mirko, 28/12 8 h 40 :
-« qu'elle passe par-dessus tout », « persistant », « que je doive cliquer
-dessus »). Jamais pour dire que c'est fini ou que ça avance.
+J'attends un geste ou une réponse de Mirko : une carte d'abord, puis je l'appelle
+sur le Mac, une fois par demande, en tâche de fond :
+`nohup ~/.claude/bin/mac-call "<le geste, en une phrase>" >/dev/null 2>&1 &`. Une
+petite fenêtre en haut à droite, devant tout, jusqu'à son clic, sans aucun son
+(Mirko, 28/12 8 h 45 : « quelque chose de plus discret et sans le son »). Jamais
+pour dire que c'est fini ou que ça avance.
 
 Plusieurs demandes d'un coup : un brief court et un onglet par sujet, tout de
 suite, chacun dans sa copie de travail, jamais dans `~/code/pi-roam-setup`,
