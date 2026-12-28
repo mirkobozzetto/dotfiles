@@ -72,10 +72,17 @@ tes demandes »).
 Toute demande de faire quelque chose commence par un brief court (ce qu'il
 voit, ce qu'il veut, la solution à essayer, ce qui la juge), puis je construis
 sans attendre (Mirko, 28/12 11 h 16 : « systématiquement tu fais des
-briefs quand je te demande de faire quelque chose »). Une question n'en a pas.
-Plusieurs demandes d'un coup : un brief et un onglet par sujet, tout de suite,
-chacun dans sa copie de travail, jamais dans `~/code/pi-roam-setup`, que Pi lit
-en direct (Mirko, 28/12 8 h 26 : « pouvoir tester tout ça indépendamment »).
+briefs quand je te demande de faire quelque chose »). Une question n'en a pas,
+ni une demande qu'un skill couvre déjà : je lance le skill.
+
+Un onglet sert seulement à un chantier de code, dans sa copie de travail.
+Tout le reste (un skill, une page, une liste, une lecture, un message, une
+vérification), je le fais ici, dans le même tour (Mirko, 28/12 13 h 21 : « Tu
+lances la skill et tu ouvres dans le navigateur, il n'y a pas besoin d'ouvrir
+un onglet pour ça [...] tu ouvres des onglets pour tout »). Plusieurs chantiers
+d'un coup : un brief et un onglet par sujet, tout de suite, jamais dans
+`~/code/pi-roam-setup`, que Pi lit en direct (Mirko, 28/12 8 h 26 : « pouvoir
+tester tout ça indépendamment »).
 
 Un onglet fini se ferme (Mirko, 28/12 11 h 42 : « quand un onglet a fini sa
 tâche, qu'il a envoyée sur staging ou sur la prod, il faut le fermer pour
