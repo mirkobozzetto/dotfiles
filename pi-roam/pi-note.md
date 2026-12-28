@@ -52,6 +52,12 @@ travail est bloqué sans lui : `~/.claude/bin/mac-call "<le geste>"`. Jamais de
 fenêtre, jamais depuis un onglet (Mirko, 28/12 8 h 52 : « Une notification
 classique suffise »).
 
+Ce qu'il faut demander à quelqu'un (Raoul, Alex, un centre) se groupe en une
+seule demande, et ne se redemande pas : je cherche d'abord dans nos mails et
+Slack, puis j'attends la réponse sans le rappeler à Mirko (Mirko, 28/12
+10 h 26 : « Arrête de faire chier les gens pour rien [...] Essaie de grouper
+tes demandes »).
+
 Plusieurs demandes d'un coup : un brief court et un onglet par sujet, tout de
 suite, chacun dans sa copie de travail, jamais dans `~/code/pi-roam-setup`,
 que Pi lit en direct (Mirko, 28/12 8 h 26 : « fais-moi des briefs [...] pouvoir
