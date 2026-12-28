@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mirko.mailbox",
+	"version": "0.1.0",
+	"title": "Mailbox",
+	"description": "Hands a session's agent the text files a program of this Mac leaves for it, so a watch can run outside the session and wake it only when there is news."
+}
