@@ -15,19 +15,28 @@ const MAX_DEPTH = 8;
  * quotes, assignments, wrappers and program folder taken off.
  */
 export function commandForms(line: string): ReadonlySet<string> {
-	const forms = new Set<string>([line.trim()]);
-	read(line, forms, 0);
-	return forms;
+	const found: Found = { forms: new Set([line.trim()]), commands: [] };
+	read(line, found, 0);
+	return found.forms;
 }
 
-function read(text: string, forms: Set<string>, depth: number): void {
+/** Every command in `line`, in order, as plain words: its program without folder first. An assignment is one of its own. */
+export function commandsIn(line: string): readonly (readonly string[])[] {
+	const found: Found = { forms: new Set(), commands: [] };
+	read(line, found, 0);
+	return found.commands;
+}
+
+type Found = { readonly forms: Set<string>; readonly commands: (readonly string[])[] };
+
+function read(text: string, found: Found, depth: number): void {
 	if (depth > MAX_DEPTH) throw new Error("commande trop imbriquée pour être contrôlée");
-	const inner = (part: string) => read(part, forms, depth + 1);
+	const inner = (part: string) => read(part, found, depth + 1);
 	for (const command of split(text, inner)) {
 		const raw = command.trim();
 		if (raw === "") continue;
-		forms.add(raw);
-		addWords(words(raw), forms, inner);
+		found.forms.add(raw);
+		addWords(words(raw), found, inner);
 	}
 }
 
@@ -195,19 +204,21 @@ function programOf(command: readonly string[]): string | undefined {
 }
 
 /** Adds a command's plain forms, following what it runs in turn. */
-function addWords(command: readonly string[], forms: Set<string>, inner: (part: string) => void): void {
+function addWords(command: readonly string[], found: Found, inner: (part: string) => void): void {
 	let rest = command;
 	while (rest.length > 0 && (ASSIGNMENT.test(rest[0]!) || KEYWORDS.has(rest[0]!))) {
-		forms.add(rest.join(" "));
+		if (ASSIGNMENT.test(rest[0]!)) found.commands.push([rest[0]!]);
+		found.forms.add(rest.join(" "));
 		rest = rest.slice(1);
 	}
 	const [first, ...args] = rest;
 	if (first === undefined) return;
 	const program = first.replace(/^.*\//, "");
-	forms.add(rest.join(" "));
-	forms.add([program, ...args].join(" "));
+	found.forms.add(rest.join(" "));
+	found.forms.add([program, ...args].join(" "));
+	found.commands.push([program, ...args]);
 	if (WRAPPERS.has(program)) {
-		for (let from = 0; from < args.length; from++) addWords(args.slice(from), forms, inner);
+		for (let from = 0; from < args.length; from++) addWords(args.slice(from), found, inner);
 	} else if (SHELLS.has(program)) {
 		const flag = args.findIndex((arg) => /^-[a-z]*c[a-z]*$/.test(arg));
 		if (flag !== -1 && args[flag + 1] !== undefined) inner(args[flag + 1]!);

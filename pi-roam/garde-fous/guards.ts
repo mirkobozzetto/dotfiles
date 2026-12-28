@@ -5,6 +5,7 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { accountEnv } from "./account.ts";
 import type { ClaudeCall } from "./translate.ts";
 
 export type Guard = {
@@ -15,6 +16,8 @@ export type Guard = {
 	readonly tools: RegExp;
 	readonly event?: "PermissionRequest";
 	readonly timeoutMs: number;
+	/** It asks GitHub: it needs the account of the folder the command acts in. */
+	readonly asksGitHub?: true;
 	/** What it prints, besides JSON, when it lets a command through. */
 	readonly passText?: string;
 };
@@ -43,12 +46,14 @@ export const GUARDS: readonly Guard[] = [
 		run: [BASH, ".claude/hooks/git-guardrail.sh"],
 		tools: /^Bash$/,
 		timeoutMs: NETWORK_MS,
+		asksGitHub: true,
 	},
 	{
 		name: "merge-gate-guard",
 		run: [NODE, ".claude/hooks/merge-gate-guard.cjs"],
 		tools: /^Bash$/,
 		timeoutMs: NETWORK_MS,
+		asksGitHub: true,
 	},
 	{
 		name: "db-remote-guard",
@@ -110,7 +115,17 @@ export async function askGuard(guard: Guard, call: ClaudeCall, place: Place): Pr
 		hook_event_name: guard.event ?? "PreToolUse",
 		...call,
 	});
-	const ended = await start(program!, script!, input, guard.timeoutMs, place);
+	const path = [place.env.PATH, join(place.home, ".local/bin"), ...TOOL_FOLDERS].filter(Boolean).join(":");
+	let env: Place["env"] = { ...place.env, HOME: place.home, PATH: path };
+	const { command } = call.tool_input;
+	if (guard.asksGitHub && typeof command === "string")
+		try {
+			env = { ...env, ...(await accountEnv(command, place, env, place.signal)) };
+		} catch (error) {
+			place.signal?.throwIfAborted();
+			return broken(guard, error instanceof Error ? error.message : String(error));
+		}
+	const ended = await start(program!, script!, input, guard.timeoutMs, { ...place, env });
 	if ("failure" in ended) return broken(guard, ended.failure);
 	return readAnswer(guard, ended);
 }
@@ -169,11 +184,10 @@ function start(
 	place: Place,
 ): Promise<Ended | { readonly failure: string }> {
 	return new Promise((resolve, reject) => {
-		const path = [place.env.PATH, join(place.home, ".local/bin"), ...TOOL_FOLDERS].filter(Boolean).join(":");
 		const child = spawn(program, [script], {
 			// A folder of another machine isn't here: the script still gets its name in `cwd`.
 			cwd: existsSync(place.cwd) ? place.cwd : place.home,
-			env: { ...place.env, HOME: place.home, PATH: path },
+			env: place.env,
 			stdio: ["pipe", "pipe", "pipe"],
 			// A group of its own, so what the script started (gh, git) ends with it.
 			detached: true,

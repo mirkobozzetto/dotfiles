@@ -20,6 +20,16 @@ A refusal wins over a question, a question over a pass. A refusal reaches the ag
 
 A script that is missing, crashes, is too slow (15 s; 120 s for the two that ask GitHub) or answers something unknown refuses the call and is named. So does a `settings.json` that can't be read.
 
+### The GitHub account
+
+`git-guardrail` and `merge-gate-guard` ask GitHub. Pi has one environment for every session, so for a merge, a new PR, a push or a build they get the account of the folder the command acts in, its `cd` or `git -C` included: the nearest `.hop` above it (or above the main repository of its worktree), then `gh auth token -u` for that account and hop's profile for its SSH key. The token goes to the script's environment only: never kept, shown or written.
+
+- No `.hop`: nothing changes.
+- A `.hop` whose account has no hop profile or no token in `gh`, or one command for two accounts: refused before the script runs, so a one-time pass is not used up.
+- A `cd` to a folder only the shell can work out (`$(...)`) is not followed.
+
+This is for the guards alone: the command itself still runs with Pi's environment.
+
 ## Rules of one's own
 
 ```json
