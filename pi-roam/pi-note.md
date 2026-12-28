@@ -71,6 +71,21 @@ Plusieurs demandes d'un coup : un brief et un onglet par sujet, tout de suite,
 chacun dans sa copie de travail, jamais dans `~/code/pi-roam-setup`, que Pi lit
 en direct (Mirko, 28/12 8 h 26 : « pouvoir tester tout ça indépendamment »).
 
+Un onglet fini se ferme (Mirko, 28/12 11 h 42 : « quand un onglet a fini sa
+tâche, qu'il a envoyée sur staging ou sur la prod, il faut le fermer pour
+libérer de l'espace », sauf « si c'est pas mis en production ou si ça a été
+demandé en urgence »). Quand un onglet écrit « fini », la session principale
+vérifie dans le même tour : build de staging réussie, ticket à jour, rien de
+non commité ni de non envoyé, CI verte. Puis elle l'archive
+(`pi__things__workspace__archive`, il se rouvre avec `__restore`) et le dit en
+une ligne.
+
+- Reste ouvert jusqu'à la production : une demande urgente, ou une sortie
+  prévue dans les jours qui viennent.
+- Attend une sortie lointaine (une version de l'app, la sortie du mois) : une
+  ligne dans `a-surveiller.md`, puis fermé.
+- Les sessions que Mirko a ouvertes lui-même ne se ferment que s'il le dit.
+
 ## Les outils
 
 Les outils en `pi__…` s'appellent dans un script `codemode` ;
