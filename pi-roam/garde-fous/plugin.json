@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mirko.garde-fous",
+	"version": "0.2.0",
+	"title": "Garde-fous",
+	"description": "Runs every command and file call of the agents through the safety scripts and the deny and ask lists of Claude Code (~/.claude), then through rules of your own, global and per project. A guard that breaks refuses the call.",
+	"icon": "lock"
+}

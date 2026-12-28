@@ -1,5 +1,5 @@
 {
-  "skills": ["~/code/skills/arsenal/plugins/*/skills/*", "~/stuffs/espresso/skills/*"],
+  "skills": ["~/dotfiles/pi-roam/skills/*", "~/code/skills/arsenal/plugins/*/skills/*", "~/stuffs/espresso/skills/*"],
   "off": "~/dotfiles/pi-roam/skills-off.txt",
   "note": "~/dotfiles/pi-roam/pi-note.md"
 }

@@ -1,0 +1,50 @@
+{
+	"deny": [
+		{
+			"rule": ["Bash(gitnexus *)", "Bash(npx *gitnexus*)", "Bash(bunx *gitnexus*)", "Bash(pnpm dlx *gitnexus*)"],
+			"why": "Jamais GitNexus (consignes, « Garde-fous »).",
+			"blocks": ["gitnexus analyze", "npx -y gitnexus status"],
+			"passes": ["rg gitnexus .", "ls ~/.gitnexus"]
+		},
+		{
+			"rule": [
+				"Bash(git *commit*Co-Authored-By: Claude*)",
+				"Bash(git *commit*Generated with*Claude Code*)",
+				"Bash(gh pr *Co-Authored-By: Claude*)",
+				"Bash(gh pr *Generated with*Claude Code*)"
+			],
+			"why": "Aucune signature de Claude dans un commit ou une PR : relance avec le message seul.",
+			"blocks": [
+				"git commit -m 'fix: x\n\nCo-Authored-By: Claude <noreply@anthropic.com>'",
+				"cd app && gh pr create --body 'x. Generated with [Claude Code](https://claude.com)'"
+			],
+			"passes": ["git commit -m 'docs: how Claude reads the rules'", "git log --grep 'Co-Authored-By: Claude'"]
+		},
+		{
+			"rule": ["Bash(hermes.orig *)", "Bash(*/.hermes/hermes-agent/venv/bin/hermes*)"],
+			"why": "L'Hermès du Mac ne se lance jamais : « hermes » va au serveur personnel, « hc exec --on team » à celui de l'équipe.",
+			"blocks": ["~/.local/bin/hermes.orig -z x", "/Users/x/.hermes/hermes-agent/venv/bin/hermes --version"],
+			"passes": ["hermes sessions", "hc exec --on team 'hermes cron list'"]
+		},
+		{
+			"rule": ["Bash(open http*)", "Bash(open -a *Brave*)", "Bash(open -a *Helium*)"],
+			"why": "Une page s'ouvre avec ~/.claude/bin/brave-open, qui reprend l'onglet déjà ouvert.",
+			"blocks": ["open https://linear.app", "open -a 'Brave Browser' page.html"],
+			"passes": ["~/.claude/bin/brave-open https://linear.app", "open -R notes.md"]
+		},
+		{
+			"rule": ["Bash(git *add -f *docs/brief*)", "Bash(git *add -f *docs/proposals*)"],
+			"why": "Un brief ou une proposition reste sur le disque, jamais dans Git.",
+			"blocks": ["git add -f docs/brief/x.md"],
+			"passes": ["git add docs/guide.md"]
+		}
+	],
+	"ask": [
+		{
+			"rule": ["Bash(tailscale switch *)", "Bash(Tailscale switch *)"],
+			"why": "Changer de réseau Tailscale coupe le Mac du serveur de l'équipe : seulement si Mirko le demande.",
+			"blocks": ["tailscale switch perso", "/Applications/Tailscale.app/Contents/MacOS/Tailscale switch perso"],
+			"passes": ["tailscale status"]
+		}
+	]
+}

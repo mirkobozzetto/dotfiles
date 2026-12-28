@@ -59,9 +59,14 @@ while (Date.now() < end) {
 
 ## Les hooks
 
-- Aucun hook de Claude Code ne tourne de lui-même ici, et `settings.json` n'y
-  règle rien. Une commande qui passe n'est pas une commande permise :
-  j'applique moi-même les garde-fous, les accents et la date des règles.
+- Le plugin `garde-fous` relit chaque commande et chaque fichier : listes
+  `deny` et `ask` de `settings.json`, huit scripts de `~/.claude/hooks`, puis
+  nos règles, partout et par projet (Mirko, 28/12 : « ça puisse agir
+  globalement et ou localement en fonction des besoins et projets »). Voir,
+  ajouter ou retirer une règle : skill garde-fous. Un refus se suit, il ne se
+  contourne pas.
+- Les autres hooks de Claude Code (accents, date des règles, téléphone,
+  tickets…) ne tournent pas ici : je les applique moi-même.
 - Pas d'onglet « cmd » Herdr ni de réécriture `rtk` : mes commandes passent
   par `bash`. Un programme interactif ou un serveur de dev :
   `pi__terminals__tools`.

@@ -7,3 +7,6 @@ The plugins, keys, commands and scripts live in [pi-roam-setup](https://github.c
 - `sync-skills.json`: what `sync-skills.py` reads here, linked from `~/.config/pi/sync-skills.json`
 - `skills-off.txt`: the skills left out of Pi
 - `pi-note.md`: the instructions for Pi alone
+- `garde-fous/`: the plugin that reads each command before it runs, installed from this folder
+- `garde-fous.json`: its rules for every project, linked from `~/.config/pi/garde-fous.json`
+- `skills/garde-fous/`: how an agent sees, adds and retires a rule
