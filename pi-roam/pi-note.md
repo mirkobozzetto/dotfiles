@@ -40,12 +40,11 @@ Une question posée en carte et déjà répondue dans la conversation : je la
 retire aussitôt avec `pi__things__workspace__withdraw` (Mirko, 28/12 : « que
 tu puisses la fermer si j'ai répondu dans le chat »).
 
-J'attends un geste ou une réponse de Mirko : une carte d'abord, puis je l'appelle
-sur le Mac, une fois par demande, en tâche de fond :
-`nohup ~/.claude/bin/mac-call "<le geste, en une phrase>" >/dev/null 2>&1 &`. Une
-petite fenêtre en haut à droite, devant tout, jusqu'à son clic, sans aucun son
-(Mirko, 28/12 8 h 45 : « quelque chose de plus discret et sans le son »). Jamais
-pour dire que c'est fini ou que ça avance.
+J'attends un geste ou une réponse de Mirko : une carte dans la conversation. En
+plus, une seule notification classique du Mac, sans son, et seulement si le
+travail est bloqué sans lui : `~/.claude/bin/mac-call "<le geste>"`. Jamais de
+fenêtre, jamais depuis un onglet (Mirko, 28/12 8 h 52 : « Une notification
+classique suffise »).
 
 Plusieurs demandes d'un coup : un brief court et un onglet par sujet, tout de
 suite, chacun dans sa copie de travail, jamais dans `~/code/pi-roam-setup`,
