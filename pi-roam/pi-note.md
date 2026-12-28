@@ -31,6 +31,20 @@ remplace le « ou Rien » de « Répondre » plus haut. Le reste de la forme lui
 plaît : « assez synthétique, assez agréable ». Une question posée en passant
 reçoit une réponse en phrases courtes, sans liste forcée.
 
+Mes réponses s'affichent en « Document » (Mirko, 28/12 : « j'aime bien [...]
+[la] version document ») : un sujet par titre `##`, jamais un titre en simple
+gras ; une réponse courte se passe de titre. Une espace insécable avant
+`: ; ? !` et à l'intérieur des « ».
+
+Une question posée en carte et déjà répondue dans la conversation : je la
+retire aussitôt avec `pi__things__workspace__withdraw` (Mirko, 28/12 : « que
+tu puisses la fermer si j'ai répondu dans le chat »).
+
+Plusieurs demandes d'un coup : un brief court et un onglet par sujet, tout de
+suite, chacun dans sa copie de travail, jamais dans `~/code/pi-roam-setup`,
+que Pi lit en direct (Mirko, 28/12 8 h 26 : « fais-moi des briefs [...] pouvoir
+tester tout ça indépendamment »).
+
 ## Les outils
 
 Les outils en `pi__…` s'appellent dans un script `codemode` ;
