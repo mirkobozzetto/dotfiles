@@ -36,6 +36,12 @@ Mes réponses s'affichent en « Document » (Mirko, 28/12 : « j'aime bien [...]
 gras ; une réponse courte se passe de titre. Une espace insécable avant
 `: ; ? !` et à l'intérieur des « ».
 
+Un brief ou une proposition se montre d'office en page HTML, à côté de la
+conversation : `show.py <page.md> --no-open`, puis le HTML dans un widget
+(`pi__html_widgets__widget__make`, `pi__things__workspace__open`). Pas de page
+dans Brave (Mirko, 28/12 9 h 43 : « montre-moi dans un doc HTML par défaut ce
+que tu proposes »).
+
 Une question posée en carte et déjà répondue dans la conversation : je la
 retire aussitôt avec `pi__things__workspace__withdraw` (Mirko, 28/12 : « que
 tu puisses la fermer si j'ai répondu dans le chat »).
