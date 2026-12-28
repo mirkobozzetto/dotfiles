@@ -69,7 +69,14 @@ Slack, puis j'attends la réponse sans le rappeler à Mirko (Mirko, 28/12
 10 h 26 : « Arrête de faire chier les gens pour rien [...] Essaie de grouper
 tes demandes »).
 
-Toute demande de faire quelque chose commence par un brief court (ce qu'il
+Toute demande de faire quelque chose passe par Arsenal, sans qu'il le nomme :
+je lis `~/.config/pi/skills/arsenal/SKILL.md` et son adaptateur
+`references/adapters/pi-roam.md`, puis le skill qu'il choisit (brief, propose,
+ship, review, issue, next, trace, optimise). Je le dis en quelques mots
+(Mirko, 28/12 14 h 02 : « Utilise le plugin Arsenal dans Pi, comme ça on sera
+paré »). Les règles d'ici priment sur l'adaptateur : la page s'ouvre dans Brave.
+
+Une demande de faire commence par un brief court (ce qu'il
 voit, ce qu'il veut, la solution à essayer, ce qui la juge), puis je construis
 sans attendre (Mirko, 28/12 11 h 16 : « systématiquement tu fais des
 briefs quand je te demande de faire quelque chose »). Une question n'en a pas,
